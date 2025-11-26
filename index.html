@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tempat Pelancongan di Malaysia</title>
+    <style>
+
+        /* Gaya Asas */
+        body {
+            font-family:'calibri' times 'Times New Roman';
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navigasi & Hero */
+        .navbar { background-color: #34c134; color: white; padding: 15px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); }
+        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 20px; }
+        .logo { font-size: 1.8em; font-weight: bold; color: #ffd700; }
+        
+        /* Gaya Menu Pautan Baharu */
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 1em;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        .hero { 
+            /* Saya menambah ID "home-section" di sini untuk pautan "Home" */
+            background: url('https://via.placeholder.com/1200x250/0056b3/fff?text=Selamat+Datang+ke+Malaysia'); 
+            background-size: cover; background-position: center; color: white; text-align: center; padding: 40px 20px; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); 
+        }
+        .hero h1 { font-size: 2em; margin-bottom: 15px; background-color: rgba(0, 0, 0, 0.4); display: inline-block; padding: 5px 15px; border-radius: 5px; }
+
+        /* Dropdown & Kawasan Interaktif */
+        #tempat-pelancongan { /* ID Baharu untuk pautan menu */
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        select {
+            padding: 10px 15px; border-radius: 5px; border: 2px solid #0056b3; font-size: 1.1em; cursor: pointer; width: 100%; max-width: 450px; margin-bottom: 25px; background-color: #e6f0ff;
+        }
+
+        /* Gaya Kandungan Negeri */
+        .state-content { padding: 20px; border-top: 2px dashed #ccc; display: none; }
+        .state-content.active { display: block; }
+        .state-content h2 { color: #45d628; border-bottom: 3px solid #ffd700; padding-bottom: 10px; margin-top: 0; text-align: left; }
+        
+        /* Gaya Imej Negeri */
+        .state-image { width: 100%; max-height: 300px; object-fit: cover; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); }
+
+        .attraction-list { list-style: none; padding: 0; }
+        .attraction-list li { margin-bottom: 10px; border-left: 5px solid #008000; padding: 8px 12px; background-color: #f9f9f9; border-radius: 4px; }
+        
+        /* Footer */
+        footer { background-color: #333; color: white; text-align: center; padding: 20px 0; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">OH MY MALAYSIA</div>
+            <div class="nav-links">
+                <a href="#home-section">Home</a> 
+                <a href="#tempat-pelancongan">Tempat Pelancongan</a>
+            </div>
+        </div>
+    </nav>
+         <body>
+            <img src ="https://www.caridestinasi.com/wp-content/uploads/2018/04/senarai-tempat-menarik-kl.jpg " alt ="senarai-tempat-menarik-kl  " width ="100%" height ="100%">
+         </body> 
+
+    <section class="hero" id="home-section">
+        <h1>Tempat Pelancongan di Malaysia</h1>
+        <p>Gunakan menu pilihan di bawah untuk meneroka 13 negeri dan 3 wilayah persekutuan!</p>
+    </section>
+
+    <section id="tempat-pelancongan">
+        <div class="interactive-section">
+            <label for="stateSelector" style="font-weight: bold; display: block; text-align: center; margin-bottom: 15px;">
+                Pilih Negeri Untuk Menerokai Destinasi Pelancongan Anda:
+            </label>
+            
+            <select id="stateSelector" onchange="showStateContent()">
+                <option value="welcome" disabled selected> Sila Pilih Negeri atau Wilayah Persekutuan</option>
+                <option value="perlis">Perlis</option>
+                <option value="kedah">Kedah</option>
+                <option value="penang">Pulau Pinang</option>
+                <option value="perak">Perak</option>
+                <option value="selangor">Selangor</option>
+                <option value="wpkl">Wilayah Persekutuan Kuala Lumpur</option>
+                <option value="negeri-sembilan">Negeri Sembilan</option>
+                <option value="melaka">Melaka</option>
+                <option value="johor">Johor</option>
+                <option value="pahang">Pahang</option>
+                <option value="terengganu">Terengganu</option>
+                <option value="kelantan">Kelantan</option>
+                <option value="sarawak">Sarawak</option>
+                <option value="sabah">Sabah</option>
+                <option value="wplabuan">Wilayah Persekutuan Labuan</option>
+                <option value="wpputrajaya">Wilayah Persekutuan Putrajaya</option>
+            </select>
+
+            <div id="welcome" class="state-content active">
+                <h2>Selamat Datang ke Laman Sesawang Tempat Pelancongan di Malaysia</h2>
+                <p>Sila guna menu pilihan di atas untuk melihat destinasi pelancongan utama bagi setiap negeri dan wilayah persekutuan.</p>
+            </div>
+
+            <div id="perlis" class="state-content">
+                <h2>Perlis</h2>
+                <p>Perlis merupakan negeri terkecil di Malaysia,terdapat beberapa tempat pelancongan di Perlis iaitu:</p>
+                <h3>1.Gua Kelam</h3>
+                <p>Gua Kelam juga antara tempat menarik di Perlis yang patut anda masukkan dalam senarai percutian anda.</p>
+                <img src =" https://www.malaysia.travel/mt-flmngr/files/Gua-Kelam-Recreational-Park/gua-kelam-1.jpg " alt ="gua gua-kelam-1.webp" width ="100%" height ="100%">
+                <p>Anda boleh menjelajah dalam gua dengan berjalan di laluan yang disediakan. Bukan itu sahaja, di sini juga anda boleh melakukan menunggang ATV untuk menerokai sekitar kawasan Gua Kelam dengan cara yang berbeza.</p>
+                <h3>2.Tasik Timah Tasoh</h3>
+                <p>Tasik Timah Tasoh adalah salah satu tempat menarik di Perlis yang popular dalam kalangan penduduk tempatan dan pelancong luar.</p>
+                <img src =" https://www.malaysia.travel/mt-flmngr/files/Timah%20Tasoh/timah-tasoh-4.jpg" alt ="timah-tasoh-4.webp" width ="100%" height ="100%">
+                <p>Macam-macam aktiviti yang anda boleh buat di sini, antaranya ialah berkayak sambil menikmati keindahan tasik. Anda boleh sewa kayak yang disediakan di sini.</p>
+                <p>Selain itu, anda juga boleh rasai pengalaman menaiki bot untuk meronda-ronda kawasan tasik. Nak memancing dan berkhemah pun boleh!</p>
+                <h3>3.Wang Kelian View Point</h3>
+                <p>Kalau anda suka ambil gambar, anda boleh singgah di Wang Kelian View Point. Pemandangan dari atas sini cantik sangat terutamanya pada waktu senja.</p>
+                <img src ="https://tourism.perlis.gov.my/wp-content/uploads/2023/09/IRA_5875-e1694591723753.png" alt ="IRA_5875-e1694591723753.png" width ="100%" height ="100%">
+                <p>Yang menariknya lagi, tiada bayaran masuk dikenakan. Jadi, anda boleh menikmati keindahan alam semula jadi tanpa perlu berbelanja sesen pun.</p>
+                <h3>4.Muzium Kayang</h3>
+                <p>Muzium Kayang juga antara tempat menarik di Perlis yang boleh anda kunjungi seisi keluarga. Muzium ini dibina di tapak istana lama keluarga diraja Kedah-Perlis.</p>
+                <img src="https://lh7-rt.googleusercontent.com/docsz/AD_4nXeNZ2wC51Si---cXuJvdLjBKP5_DzaLz-1Qs_mDcCNFLZvAUk2rFX2ioUKo4zmbpNY0FZ-rcy-ze2FjNI3nlMPTgUGpTwruHu6buGNP9pmn5MMTlCoW1I6dEj6JMywRmqpU9cIJ7g?key=-1drJW-Bd-ivaFcJ4sbrY4cQ " alt ="unnamed.png" width ="100%" height ="100%">
+                <p>Di muzium ini, ada enam galeri yang penuh dengan harta karun sejarah Perlis. Ada 400 koleksi yang boleh buat anda teruja.</p>
+                <p>Nak tengok senjata purba? Ada. Nak tahu pasal budaya Perlis? Lengkap. Nak selfie dengan replika bunga emas? Boleh jugak!</p>
+                <p>Yang best sekali, masuk free!</p>
+                <h3>5.Taman Eko Rimba Bukit Ayer</h3>
+                <p>Taman Eko Rimba Bukit Ayer di Perlis juga boleh dikatakan antara destinasi yang best untuk dilawati di Perlis.</p>
+                <img src ="https://lh7-rt.googleusercontent.com/docsz/AD_4nXdG6YXGn-8AcUGOse_iXRd8PQYf-4UeCXYXTTVGjrOhd6PCX6v5wsOn18cnz0xslWCoIi1ZoOYmD4KXqmOi9zzjwuqGSfiaFgqBVVBYgCaPAp3JqkNwf3MOoGbxPBrEydLfoWIFBw?key=-1drJW-Bd-ivaFcJ4sbrY4cQ " alt ="unnamed-1.png" width ="100%" height ="100%">
+                <p>Taman ini menawarkan pengalaman alam semula jadi yang menakjubkan dan pelbagai aktiviti menarik untuk pengunjung tak kira umur. Di sini ada air terjun dan juga kolam yang dikenali sebagai ‘Emerald Pool’. </p>
+                <p>Dari segi aktiviti, Taman Eko Rimba Bukit Ayer menawarkan pelbagai pilihan aktiviti menarik. Contohnya seperti berkhemah, berkelah, berbasikal lasak, dan mandi manda. ATV pun ada.</p>
+                <h3>6.Masjid Terapung Al Hussain</h3>
+                <p>Akhir sekali, anda boleh singgah di Masjid Al Hussain, Kuala Perlis untuk menunaikan solat sambil melihat keindahan masjid ini.  Masjid Al Hussain ni juga dikenali sebagai Masjid Terapung.</p>
+                <img src ="https://www.malaysia.travel/mt-flmngr/files/Masjid-AlHussain/masjid-al-hussain-cover.jpg " alt ="masjid-al-hussain-cover.webp" width ="100%" height ="100%">
+                <p>Seni binanya menggabungkan bahan semula jadi seperti batu koral dan granit. Di bahagian dalamnya pula, seni ukiran Islam Uzbekistan menghiasi ruang solat. Cantik sangat!</p>
+            </div>
+
+            <div id="kedah" class="state-content">
+                <h2>Kedah</h2>
+                <p>Kedah merupakan negeri yang dikenali sebagai "Jelapang Padi Malaysia" dan rumah kepada Langkawi.Terdapat beberapa tempat pelancongan di Kedah iaitu:</p>
+                <h3>1.Menara Alor Setar</h3>
+                <img src ="https://www.theislanddrum.com/wp-content/uploads/2024/05/tower-preview-1024x768.jpg " alt ="tower-preview-1024x768.jpg" width="100%" height ="100%">
+                <p>Merupakan sebuah mercu tanda negeri Kedah yang paling popular di Alor Setar seperti juga kewujudan Menara Taming Sari di Bandar Hilir Melaka & Menara KL di Kuala Lumpur. Menara ini juga merupakan menara telekomunikasi yang kedua tertinggi di Malaysia & yang ke-22 paling tinggi di dunia. Dengan menaiki menara ini pelancong boleh melihat panorama cantik bandar Alor Setar dari lokasi yang tinggi termasuk dengan tarikan pelancongan popular di Kedah lain seperti Gunung Jerai, Masjid Zahir & Selat Melaka. Kalau bernasib baik pada waktu yang cerah, boleh nampak Thailand.</p>
+                <p>Di sini juga menempatkan sebuah restoran berpusing (Restoran Berputar Seri Angkasa) dan juga observation deck yang menempatkan 5 buah automatic binocular. Menara Alor Star juga ada menawarkan pakej-pakej menarik seperti lawatan sambil belajar & pakej Wedding in the Sky untuk umum. Bagi mereka yang baru pertama kali bercuti bersama anak-anak ke tempat menarik di Alor Setar, destinasi ini mesti dimasukkan ke dalam jadual percutian anda.</p>
+                <h3>2.Rumah Kelahiran Tun Dr Mahathir</h3>
+                <img src ="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhNZQBs2P_6tDQf9l8GtCNBbMN_RYopJOiyl25bm36LAHgE90nEk0CoO7WYq2zhrd5vL1lvXaeyENns1ytfG8YgHjcuq6n7tD8fbh4Cs8cAECaXL9oi9Hug4qVrPymrR7dTBtdKZdesbOSr/s1600/DSCN5602.JPG " alt ="DSCN5602.jpg" width ="100%" height ="100%">
+                <p>Sebuah rumah lama yang menempatkan pelbagai informasi bersejarah tentang Perdana Menteri Malaysia ke-4 & juga ke 7 iaitu Tun Dr Mahathir Mohamad. Di sini pelancong boleh menyelami sejarah awal dan karier politik Tun Mahathir sejak muda sampailah ke sekarang.</p>
+                <p>Kalau nak lihat bakat Tun masa muda-muda ketika beliau menjadi wartawan di Singapore Straits Time dahulu, bolehlah ke sini untuk melihat sendiri seni penulisan beliau. Dalam satu lagi bangunan di sini, anda boleh melihat dan mempelajari dengan lebih dekat karier Tun sebagai ahli politik daripada bermulanya menjadi ahli UMNO di Kedah sehinggalah ke hari pertama beliau di dalam pejabat sebagai Perdana Menteri pada tahun 1981.</p>
+                <h3>3.Muzium Padi Kedah</h3>
+                <img src ="https://greaterkedah.com/wp-content/uploads/2023/06/muzium.webp " alt ="muzium.webp" width ="100%" height ="100%">
+                <p>Muzium Padi Kedah yang mempunyai senibina bangunan yang moden ini merupakan satu tempat menarik di Kedah yang agak baru yang dibina pada tahun 2014. Muzium yang terletak hanya 10 km dari Alor Setar ini menempatkan pelbagai bahan berinformasi berkenaan dengan sejarah industri padi di Kedah samaada teknologi tradisional atau yang moden.</p>
+                <p>Di atas muzium ini terletak satu deck yang berputar 30 darjah yang membuatkan mural dinding disekelilingnya bergerak & pasti membuatkan anak-anak rasa pelik & berfikir apa yang telah terjadi. Lokasinya juga hanya berdekatan dengan beberapa tarikan di Alor Setar yang lain seperti Pusat Sains Negara Wilayah Utara & Taman Rekreasi Gunung Keriang.</p>
+                <h3>4.Masjid Zahir</h3>
+                <img src ="https://www.malaysia.travel/storage/photos/254/masjidzahir_hero.png " alt="masjidzahir_hero.webp" width ="100%" height ="100%">
+                <p>Sebuah masjid di Alor Setar yang dibina pada tahun 1912 dan merupakan salah satu masjid yang paling lama di dalam daerah Alor Setar. Seni binaannya yang sangat cantik sering menjadi subjek para kaki DSLR atau tempat mempelai baru ber’photoshoot’. Tidak hairanlah masjid ini mengikut sumber dikatakan antara masjid yang tercantik di dunia dari sudut senibinanya.</p>
+                <p>Destinasi ini memang terletak di dalam bandar dan hanya berhadapan dengan bangunan pentadbiran kerajaan negeri dan Alor Setar ‘I-City’. Di seberang jalan Masjid Zahir ini juga, terdapat menara kecil yang unik berwarna kuning yang dikenali sebagai Balai Nobat. Balai Nobat ini dipercayai antara lokasi yang paling awal ditubuh di Alor Setar.</p>
+                <h3>5.Masjid Al Bukhari Alor Setar</h3>
+                <img src =" https://dynamic-media-cdn.tripadvisor.com/media/photo-o/16/a7/db/a3/al-bukhary-mosque.jpg?w=700&h=400&s=1" alt ="al-bukhary-mosque.jpg" width ="100%" height ="100%">
+                <p>Destinasi masjid yang indah di Kedah terdapat di beberapa destinasi. Salah satu yang terdekat yang ada di Bandar Alor Setar adalah masjid Al Bukhari Alor Setar yang telah dirasmikan oleh KDYMM Tuanku Sultan Kedah pada 22 November 2001. Berada di masjid ini memang sangat menenangkan & keindahan perkarangan masjid yang berpokok serta berkolam geometri memang sesuai untuk anda sekeluarga bergambar sebagai kenangan.
+                <p>Masjid ini mempunyai 7 buah kubah & di sekeliling kubah utamanya terdapat hiasan ayat suci Al-Quran dari surah Alhadid ayat 1-8. Dari dalam masjid pula, kubah utama ini dihiasi dengan kalimah suci Asma Alhusna. Senibina masjid ini memang sangat unik yang banyak bermotifkan senibina bangunan Islam popular di dunia seperti mimbarnya yang diambil daripada replika mimbar yang terdapat di Masjid Qiblatain Madinah. Manakala senibina dataran di perkarangan masjid terutamanya kolam dan laluan air yang berbentuk geometri adalah berdasarkan senibina yang terdapat pada Makam Imam Al-Bukhary di Samarkhand, Negara Uzbekistan.</p>    
+                <h3>6.Muzium Negeri Kedah</h3>
+                <img src ="https://www.theislanddrum.com/wp-content/uploads/2023/04/state-museum-1024x683.jpg " alt ="state-museum-1024x683.jpg" width ="100%" height ="100%">
+                <p>Muzium utama negeri Kedah yang mula beroperasi sejak tahun 1957 dan dahulunya dikenali sebagai Muzium Sejarah Kedah. Muzium ini bertempat di tingkat bawah Balai Besar, Alor Setar dan menempatkan 10 galeri pameran tetap seperti Dewan kebudayaan, Dewan Sejarah, Dewan Manuskrip, Dewan Tekstil, Dewan Seni Kraf dan Sudut Bahasa dan Sastera.</p>
+                <p>Destinasi yang sangat ideal untuk dijadikan tempat lawatan permulaan sekiranya anda pertama kali bercuti di Alor Setar dalam misi untuk lebih mengenali tentang sejarah Negeri Kedah.</p>
+            </div>
+            
+            <div id="penang" class="state-content">
+                <h2>Pulau Pinang</h2>
+                <p>Pulau Pinang, atau lebih dikenali sebagai Penang adalah merupakan salah satu destinasi pelancongan yang paling popular di Malaysia.Ia terletak di utara Semenanjung Malaysia dan boleh diakses dengan mudah melalui Lapangan Terbang Antarabangsa Pulau Pinang.Terdapat beberapa tempat di Pulau Pinang iaitu:</p>
+                <h3>1.Bukit Bendera</h3>
+                <p>Untuk melihat pemandangan bandaraya Georgetown dan seluruh Pulau Pinang yang menakjubkan, anda boleh berkunjung ke Bukit Bendera.</p>
+                <img src ="https://www.melancong.com.my/wp-content/uploads/2023/02/The-Habitat-Penang-Hill.jpg " alt="The-Habitat-Penang-Hill.jpg" width ="100%" height ="100%">
+                <p>Selain menikmati pemandangan panorama 360 darjah Pulau Pinang, anda juga boleh menghidu udara segar hutan hujan yang telah pun berusia 130 juta tahun.</p>
+                <p>Untuk sampai ke puncak, anda boleh menaiki Funikular Bukit Bendera. Sekiranya anda sukakan cabaran, anda boleh mendaki trek yang disediakan. Aktiviti ini sangat sesuai dijadikan aktiviti riadah bersama rakan-rakan atau keluarga.</p>
+                <h3>2.Penang Street Art</h3>
+                <p>Seni jalanan di Pulau Pinang merupakan salah satu daya tarikan yang berjaya menarik pengunjung dari serata dunia.</p>
+                <img src ="https://ecentral.my/wp-content/uploads/2024/07/image-27-682x1024.png " alt ="image-27-682x1024.webp" width ="100%" height ="100%">
+                <p>Setiap karya mengandungi cerita dan makna yang mendalam, menggambarkan sejarah, budaya, dan identiti tempatan. Pesanan penting, jangan lupa bawa kamera!</p>
+                <h3>3.Entopia by Penang Butterfly Farm</h3>
+                <p>Entopia by Penang Butterfly Farm adalah merupakan taman rama-rama terbesar di Malaysia.</p>
+                <p>Ia menempatkan lebih kurang 15 000 rama-rama dari 60 spesies. Anda akan berpeluang melihat ribuan kupu-kupu dan serangga lain dalam persekitaran semula jadi mereka.</p>
+                <img src ="https://ecentral.my/wp-content/uploads/2024/07/image-45-1024x684.png" alt ="image-45-1024x684.webp" width ="100%" height ="100%">
+                <p>Terdapat juga bahagian interaktif di mana pengunjung boleh belajar tentang kitaran hidup serangga dan usaha pemuliharaan yang dilakukan.</p>
+                <h3>4.Pantai Batu Ferringhi</h3>
+                <p>Batu Ferringhi adalah destinasi yang popular dengan pantai pasir putihnya. Di pantai ini, anda boleh melakukan pelbagai aktiviti air seperti jet ski, parasailing dan sebagainya.</p>
+                <img src ="https://ecentral.my/wp-content/uploads/2024/07/image-33.png" alt ="image-33.webp" width ="100%" height ="100%">
+                <p>Untuk yang inginkan aktiviti santai, anda boleh berjalan-jalan menelusuri pantai, memerhati deruan ombak dan menikmati angin laut yang menyegarkan. Jangan lepaskan peluang untuk menikmati keindahan matahari terbit okay!</p>
+                <h3>5.Escape Theme Park</h3>
+                <p>Escape Theme Park adalah taman tema luar yang menawarkan pengalaman pengembaraan yang mencabar untuk semua peringkat usia.</p>
+                <img src ="https://ecentral.my/wp-content/uploads/2024/07/image-48-1024x576.png " alt = "image-48-1024x576.webp" width ="100%" height="100%">
+                <p>Terdapat pelbagai aktiviti lasak seperti flying fox, hiking, pengembaraan di hutan dan sebagainya, yang boleh dilakukan disini.</p>
+                <p>Taman tema ini menggalakkan pengunjung untuk berinteraksi dengan alam semula jadi sambil menikmati cabaran fizikal yang menyeronokkan.</p>
+                <h3>6. The TOP Komtar</h3>
+                <p>The Top adalah merupakan salah satu tarikan yang wajib anda cuba di Pulau Pinang. Ia terletak di tingkat paling atas bangunan pusat membeli belah, KOMTAR. Ia menawarkan pemandangan yang sangat menakjubkan terutamanya pada waktu malam.</p>
+                <img src ="https://ecentral.my/wp-content/uploads/2024/07/image-42-1024x640.png" alt ="image-42-1024x640.webp" width ="100%" height ="100%">
+                <p>Selain itu, antara tarikan yang utama di sini ialah Rainbow Skywalk, iaitu laluan gantung berlantaikan kaca pada ketinggian 244.6 meter dari aras laut. Inilah masanya untuk menguji keberanian anda!</p>
+            </div>
+
+            <div id="perak" class="state-content">
+                <h2>Perak</h2>
+                <p>Perak merupakan negeri dengan sejarah perlombongan timah yang kaya dan bandar Ipoh yang menawan.Terdapat beberapa tempat pelancongan di Perak iaitu:</p>
+                <h3>1.Gua Tempurung</h3>
+                <p>Sekiranya anda sukakan aktiviti mencabar, singgahlah ke Gua Tempurung. Ia merupakan salah satu gua batu kapur terbesar di Semenanjung Malaysia dan telahpun berusia 400 juta tahun!</p>
+                <p>Gua ini menawarkan pengalaman pengembaraan yang menarik dengan pelbagai laluan penerokaan yang mencabar. Usah risau, terdapat beberapa pakej disediakan yang anda boleh pilih untuk meneroka gua ini. </p>
+                <p>Anda boleh memilih pakej untuk mengikuti lawatan berpandu yang akan membawa anda menerokai stalaktit dan stalagmit yang menakjubkan serta sungai bawah tanah yang mengagumkan.</p>
+                <img src ="https://www.tourismperakmalaysia.com/wp-content/uploads/2021/12/51E40EC0-98B1-48E1-AD1F-A20F6C0D2E46-768x432.jpeg" alt="51E40EC0-98B1-48E1-AD1F-A20F6C0D2E46-768x432.jpg" width ="100%" height="100%">
+                <h3>2.Lost World of Tambun.</h3>
+                <p>Lost World of Tambun adalah taman tema air dan lokasi hiburan yang sesuai untuk seisi keluarga.</p>
+                <p>Taman tema ini menawarkan pelbagai tarikan seperti taman air, zoo haiwan peliharaan, taman rekreasi panas, dan tarikan bersejarah yang mencerminkan warisan Tambun.</p>
+                <img src ="https://aws-tiqets-cdn.imgix.net/images/content/6c6690455b984f2997201e910f98f0b2.jpeg?auto=format%2Ccompress&fit=crop&q=70&w=800&s=6c21afd673ae25a9a4b9bb683fe6b077" alt =" 6c6690455b984f2997201e910f98f0b2.avif" width="100%" height ="100%">
+                <p>Tips penting bila datang sini; pakai baju dan kasut yang selesa, bawa baju lebih, pakai sunblock, bawa jajan/bekal makanan dan datang seawal yang mungkin!</p>   
+                <h3>3.Kellie’s Castle</h3> 
+                <p>Kellie’s Castle adalah merupakan sebuah binaan istana yang tidak siap dibina oleh seorang peladang getah Scotland, William Kellie Smith untuk isterinya, Agnes.</p>   
+                <p>Terletak di Batu Gajah, istana ini menyajikan pemandangan yang mempesonakan dengan seni bina unik yang menggabungkan elemen-elemen gaya Moorish, Indo-Saracenic, dan Romawi. </p>   
+                <img src = "https://www.malaysia.travel/storage/photos/254/kelliecastle_hero.jpg" alt ="kelliecastle_hero.webp" width ="100%" height="100%">
+                <p>Ramai yang singgah ke sini untuk mengambil gambar sambil melihat sekeliling istana ini. Memang lawa tau kalau ambil gambar dekat sini. Bahkan, ramai pengantin yang turut menjadikan istana ini sebagai lokasi penggambaran.  </p>
+                <p>Pengunjung juga boleh meneroka bilik-bilik yang belum siap dan menikmati pemandangan indah di sekitar bangunan istana ini.</p>
+                <h3>4.Muzium Perak</h3>
+                <p>Muzium Perak merupakan muzium  pertama dan tertua yang ditubuhkan di Malaysia pada tahun 1883 oleh Sir Hugh Low seorang Residen British ketiga di Perak ketika itu.</p>
+                <p>Muzium Perak kaya dengan koleksi etnologi, sejarah, alam semula jadi, arkeologi dan etamobologi yang sebahagiannya diklasifikasikan sebagai koleksi nadir atau rare yang berusia lebih seratus tahun seperti spesimen binatang seperti binturong dan pulasan, tengkorak dan rangka binatang serta tembikar tanah yang kini sukar ditemui atau pupus.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2017/06/Muzium-Perak.jpg.webp" alt ="Muzium-Perak.jpg.webp" width="100%" height="100%">
+                <p>Selain daripada pelbagai jenis koleksi yang dipamerkan, bangunan Muzium Perak ini juga mempunyai keunikan dan kelainan seni binaannya yang tersendiri pengaruh daripada bangunan masyarakat “moor” di India, dan ‘neo-classical” serta “Victorian” masyarakat di Eropah. Bagi anda yang meminati sejarah dan sebagainya jangan lepaskan peluang anda untuk berkunjung ke Muzium Perak ini.</p>
+                <h3>5.Zoo Taiping</h3>
+                <p>Zoo Taiping ini merupakan sebuah zoo yang terbesar dan satu-satunya di utara semenanjung Malaysia iaitu di negeri Perak.</p>
+                <img src ="https://www.maisinggah.com/wp-content/uploads/2017/06/Zoo-Taiping.jpg.webp" alt ="Zoo-Taiping.jpg.webp" width ="100%" height ="100%">
+                <p>Zoo ini menempatkan lebih 1200 ekor haiwan yang terdiri daripada 140 spesies terdiri daripada Harimau, Singa, Gajah, Badak Air, Zirafah, Enggang, Orang Utan dan banyak lagi. Pengunjung boleh datang ke sini untuk beriadah bersama anak-anak dan mempelajari tentang hidupan liar.</p>
+                <h3>6.Masjid Ubudiah</h3>
+                <p>Masjid Ubudiah merupakan salah satu bangunan keagamaan yang menjadi mercu tanda di negeri Perak. Lokasi masjid ini terletak di Kuala Kangsar, Perak lebih dikenali sebagai Masjid Diraja Ubudiah yang mula dibina pada tahun 1913 dan telah siap sekitar pada tahun 1917.</p>
+                <img src ="https://www.maisinggah.com/wp-content/uploads/2017/06/Masjid-Ubudiah.jpg.webp" alt ="Masjid-Ubudiah.jpg.webp" width ="100%" height ="100%">
+                <p>Masjid ini telah dirasmikan oleh Sultan Abdul Jalil Karamatullah Shah dengan bercirikan seni bina Islam dan terdapat empat buah menara dengan ketinggian 126 kaki serta dikelilingi kubah dan lantai menggunakan marmar merah yang ditempah khas dari Itali dan London.</p>
+                <p>Seni reka bentuk masjid ini pastinya memukau pandangan pengunjung dan memikat hati untuk merasai sendiri berada di dalam masjid ini.</p>
+                </div>
+
+            <div id="selangor" class="state-content">
+                <h2>Selangor</h2>
+                <p>Selangor merupakan negeri pusat komersial utama dengan pelbagai taman tema dan pusat beli-belah moden.Terdapat beberapa tempat pelancongan di Selangor iaitu:</p>
+                <h3>1.Sunway Lagoon</h3>
+                <p>Sunway Lagoon merupakan taman tema yang cukup terkenal dan juga terbesar di Malaysia. Anda wajib peruntukkan masa sehari berada di sini untuk mencuba semua tarikan yang ada. </p>
+                <p>Ia menawarkan pelbagai tarikan menarik seperti rollercoaster, gelongsor air gergasi, pantai buatan, zoo mini dan banyak lagi. </p>
+                <p>Terdapat enam zon utama dengan tarikan uniknya sendiri iaitu Water Park, Amusement Park, Wildlife Park, Extreme Park, Scream Park, Nickelodeon Lost Lagoon. </p>
+                <img src ="https://cdn.prod.website-files.com/686bd15dce0f0a4cca191d48/68839662428edb91be729447_6807b512bd982df5d3eff382_sunway%2520lagoon%2520amusement%2520park.jpeg" alt="68839662428edb91be729447_6807b512bd982df5d3eff382_sunway%20lagoon%20amusement%20park.jpg" width ="100%" height ="100%">
+                <h3>2.Batu Caves</h3>
+                <p>Terletak di Gombak, Batu Caves adalah sebuah kompleks gua batu kapur yang bukan sahaja menjadi tempat ibadah penting bagi penganut Hindu, tetapi juga destinasi pelancongan yang popular di Malaysia. </p>
+                <p>Dengan keunikan dan sejarahnya, Batu Caves seringkali menjadi tumpuan pelancong dari dalam dan luar negara. </p>
+                <p>Pendakian tangga berwarna-warni yang terdiri daripada 272 anak tangga akan membawa pengunjung ke Gua Kuil yang mengagumkan. </p>
+                <p>Gabungan unik antara formasi gua semula jadi yang menakjubkan dan seni bina Hindu yang berwarna-warni, Batu Caves adalah satu tempat menarik yang wajib dilawati di Selangor.</p>
+                <img src="https://www.malaysia.travel/mt-flmngr/files/Batu-Caves/Batu-caves-3.jpg" alt="www.malaysia.travel/.webloc.webloc" width ="100%" height ="100%">
+                <h3>3.I-City Shah Alam</h3>
+                <p>i-City Shah Alam ialah sebuah pembangunan bandar berasaskan ICT yang terletak di Seksyen 7, Shah Alam, Selangor. </p>
+                <p>Tarikan utama di i-City ialah Taman Tema i-City yang mempunyai lima tema utama: City of Digital Lights, SnoWalk, WaterWorld, FunWorld, dan Itsy Bitsy. </p>
+                <p>Di antara lima Taman Tema i-City tersebut, City of Digital Lights seringkali menjadi tarikan utama dengan lebih sejuta lampu LED yang menjadikannya penuh yang cahaya berwarna-warni pada waktu malam. Masuk adalah percuma. </p>
+                <img src ="https://www.visitselangor.com/wp-content/uploads/i-city-shah-alam.jpg" alt ="i-city-shah-alam.jpg" width="100%" height ="100%">
+                <p>Sebagai pembangunan bandar berasaskan ICT, i-City beroperasi 24 jam sehari dan telah diiktiraf sebagai ‘Cybercentre’ oleh MSC Malaysia. </p>
+                <h3>4.Taman Botani Negara Shah Alam</h3>
+                <p>Untuk meluangkan masa melakukan aktiviti riadah dan rekreasi santai bersama keluarga, anda boleh berkunjung ke Taman Botani Negara Shah Alam. Ia terletak di Shah Alam, Selangor.</p>
+                <p>Taman ini merupakan taman botani terbesar di Malaysia Ia menempatkan lebih 15,000 spesies tumbuhan tempatan dan eksotik dalam kawasan seluas 817 hektar.</p>
+                <img src =" https://i0.wp.com/theinspirasi.com/wp-content/uploads/2024/07/Taman-Botani-Shah-Alam-Harga-Tiket-Tarikan-dan-Aktiviti-Menarik.jpg?fit=1200%2C628&ssl=1" alt ="Taman-Botani-Shah-Alam-Harga-Tiket-Tarikan-dan-Aktiviti-Menarik.webp" width ="100%" height ="100%">
+                <p>Pengunjung boleh menikmati pelbagai aktiviti seperti berjalan kaki, berbasikal, memancing, berkhemah, memanah, mendaki serta melihat rumah tradisional dari pelbagai negeri di Malaysia.</p>
+                <p>Selain itu, di taman ini terdapat juga rumah tropika, taman orkid, taman herba dan banyak lagi. </p>
+                <h3>5.Sky Mirror Kuala Selangor</h3>
+                <p>Sky Mirror adalah merupakan sebuah fenomena alam yang menakjubkan dan unik yang terjadi di pantai Kuala Selangor.</p>
+                <p>Terletak kira-kira 1.74 batu nautika dari pantai perkampungan nelayan Jeram, Sky Mirror adalah dataran pasir yang muncul di tengah Selat Melaka pada waktu air surut tertentu.</p>
+                <p>Fenomena ini hanya boleh dilihat pada tarikh-tarikh khusus mengikut kalendar lunar Cina, iaitu pada hari ke-1, 2, 14, 15, 16 dan 30 setiap bulan, biasanya pada awal pagi selama 3-4 jam sahaja.</p>
+                <p>Lawatan ke Sky Mirror hanya boleh dibuat melalui bot, dengan perjalanan mengambil masa kira-kira 30 minit dari daratan. </p>
+                <img src ="https://img1.wsimg.com/isteam/ip/15ce9149-e51d-40b1-8a89-91aa7e57cf1b/WhatsApp%20Image%202024-12-18%20at%2016.35.02.jpeg/:/cr=t:0%25,l:0%25,w:100%25,h:100%25/rs=w:370,cg:true" alt="rs=w_370,cg_true.webp" width ="100%" height ="100%">
+                <p>Selain menikmati pemandangan cermin langit, pengunjung juga berpeluang melihat pelbagai hidupan marin seperti ketam hermit dan kerang di kawasan ini. </p>
+                <p>Waktu terbaik untuk lawatan biasanya antara 10 pagi hingga tengah hari, bergantung kepada jadual air surut. </p>
+                <p>Sky Mirror telah menjadi salah satu destinasi fotografi popular di Selangor dan sering dibandingkan dengan Salar de Uyuni di Bolivia kerana pemandangannya yang serupa. </p>
+                <h3>6. Muzium Sejarah Kuala Selangor</h3>
+                <p>Bagi pencinta sejarah, anda juga boleh kunjungi Muzium Sejarah Kuala Selangor yang juga terletak di Bukit Melawati.</p>
+                <p>Muzium ini menawarkan pandangan mendalam tentang sejarah kawasan Kuala Selangor, dari zaman pra-sejarah hingga ke zaman kolonial dan moden.</p>
+                <img src ="https://image-worker.mindtrip.ai/image-resize/format=webp,w=960/https:/iorigin.mindtrip.ai/attractions/6168/41e6/ac38/4b45/5e1a/1fa8/2c07/c2b1" alt ="c2b1.webp" width ="100%" height ="100%">
+                <p>Pameran di muzium ini berkonsepkan ‘mesra pengguna’ dan menyediakan tujuh seksyen yang menerangkan secara kronologi Sejarah Daerah Kuala Selangor. </p>
+                <p>Dengan teknik pameran yang interaktif, penggunaan info kiosk, diorama dan audio visual, ia dapat membantu para pengunjung untuk memahami pameran di muzium ini dengan lebih mudah dan berkesan. </p>
+            </div>
+
+            <div id="wpkl" class="state-content">
+                <h2>Wilayah Persekutuan Kuala Lumpur</h2>
+                <p>Wilayah Persekutuan Kuala Lumpur merupakan ibu negara dan nadi Malaysia, menempatkan mercu tanda global.Terdapat beberapa tempat pelancongan di Kuala Lumpur iaitu:</p>
+                <h3>1.Menara Kuala Lumpur</h3>
+                <p>Menara Kuala Lumpur bukan hanya menjadi mercu tanda utama Malaysia tetapi juga destinasi menarik untuk aktiviti keluarga, termasuk kanak-kanak. </p>
+                <p>Antaranya aktiviti yang boleh dilakukan di sini adalah menaiki lif ke Pusat Menara, melawat Sky Deck untuk menikmati pemandangan 360 darjah Kuala Lumpur, membeli ole-ole di  kedai cenderahati dan sebagainya.</p>
+                <p>Bukan itu sahaja, di menara ini juga anda boleh mengambil gambar dengan latar belakang yang menarik. </p>
+                <img src ="https://gokayu.com/uploads/article/YXJ0aWNsZV8zMTg=/MzE4X1R1ZSAyMDE3IE1heSAxMDoyNDowNQ==/original.jpg" alt="original.jpg" width ="100%" height="100%">
+                <h3>2.Aquaria KLCC</h3>    
+                <p>Untuk pengalaman luar biasa bersama hidupan marin, jangan lupa singgah ke Aquaria KLCC yang menempatkan lebih daripada 5,000 spesies hidupan laut.</p> 
+                <p>Anak-anak anda boleh melihat pelbagai jenis hidupan marin seperti ikan, termasuklah jerung, pari, penyu, ketam, kuda laut, obor-obor dan sebagainya.</p>  
+                <p>Salah satu tarikan utamanya adalah terowong bawah air yang panjang. Berada di bawah terowong ini memberikan pengunjung pengalaman seperti berada di dasar laut.</p>      
+                <p>Jangan lepaskan peluang untuk mengambil gambar bersama ikan-ikan yang berenang bebas di dalam terowong kaca tersebut. </p> 
+                <img src ="https://hotspotpenang.com/wp-content/uploads/2023/07/f5.jpg" alt ="f5.jpg" width="100%" height="100%">
+                <p>Selain itu, terdapat juga pameran interaktif dan sesi memberi makan ikan. Aktiviti sebegini pasti dapat menarik perhatian kanak-kanak dan membuatkan mereka lebih ingin tahu mengenai ekosistem laut.</p>    
+                <h3>3.Pasar Seni</h3> 
+                <p>Pasar Seni bukan sahaja syurga membeli-belah untuk pelbagai barangan seni dan kraf, tetapi juga destinasi menarik untuk dilawati bersama anak-anak.</p>      
+                <img src ="https://i0.wp.com/www.klsentral.info/wp-content/uploads/2019/10/Central-Market-Kuala-Lumpur.jpg?resize=768%2C576&ssl=1" alt="Central-Market-Kuala-Lumpur.webp" width ="100%" height="100%">
+                <p>Banyak kedai di Pasar Seni menawarkan aktiviti melukis dan mewarna untuk kanak-kanak.</p>
+                <p>Ini adalah aktiviti yang amat baik untuk menggalakkan kreativiti anak-anak sambil berseronok.</p>
+                <p>Selain itu, anak-anak anda juga  boleh melihat pelbagai barangan kraf seperti batik, ukiran kayu, dan anyaman. </p>
+                <h3>4.Muzium Negara</h3>
+                <p>Muzium Negara menawarkan pelbagai aktiviti dan pengalaman yang menyeronokkan serta edukatif untuk anak-anak.</p>
+                <img src ="https://www.mrt.com.my/images/tourism/muzium_negara.jpg" alt="muzium_negara.jpg" width="100%" height="100%">
+                <p>Di muzium ini,para pelancong dapat melihat fosil-fosil, artifak zaman prasejarah, termasuk replika manusia prasejarah dan haiwan-haiwan purba. Ini memberi peluang kepada mereka untuk memahami kehidupan awal manusia di bumi Malaysia.</p>
+                <p>Bukan itu sahaja,para pelancong juga dapat mempelajari tentang perkembangan Malaysia selepas merdeka sehingga ke hari ini. </p>
+                <h3>5.Masjid Negara</h3>
+                <p>Masjid Negara adalah salah satu ikon utama Malaysia dan tempat yang menarik untuk dikunjungi bersama keluarga termasuk kanak-kanak.</p>
+                <p>Membawa kanak-kanak ke Masjid Negara bukan sahaja memberikan mereka pengalaman budaya dan agama, tetapi juga peluang untuk belajar tentang sejarah dan seni bina Islam. </p>
+                <img src ="https://www.visitselangor.com/wp-content/uploads/masjid-negara-620x349.jpg" alt="masjid-negara-620x349.jpg" width="100%" height="100%">
+                <p>Bukan itu sahaja, ajak anak-anak anda untuk menyertai solat berjemaah di Masjid Negara agar mereka berpeluang merasai suasana solat berjemaah di masjid yang besar dan indah.</p>
+                <p>Di kawasan Masjid Negara, terdapat Makam Pahlawan yang merupakan tempat persemadian beberapa pemimpin dan tokoh penting negara.</p>
+                <p>Lawatan ke makam ini boleh menjadi peluang untuk kanak-kanak belajar tentang sejarah Malaysia dan tokoh-tokoh yang telah memberi sumbangan besar kepada negara. </p>
+                <p>Jangan lupa beri penjelasan yang mudah difahami tentang adab-adab di masjid, seperti cara berpakaian yang sesuai, menjaga kebersihan dan menghormati orang lain yang sedang beribadah.</p>
+                <h3>6.Zoo Negara</h3>
+                <p>Dengan lebih 5,000 haiwan daripada lebih 400 spesies, Zoo Negara menawarkan pengalaman yang mengasyikkan dan peluang pembelajaran yang berharga mengenai dunia haiwan kepada anak-anak anda.</p>
+                <img src="https://www.malaysia.travel/mt-flmngr/files/Zoo-Negara/zoo-negara-zoo-negara-24.jpg" alt ="zoo-negara-zoo-negara-24.webp" width="100%" height="100%">
+                <p>Setiap spesies haiwan disediakan dengan maklumat yang boleh membantu kanak-kanak belajar tentang habitat, pemakanan, dan tingkah laku mereka.</p>
+                <p>Selain itu, Zoo Negara juga menawarkan sesi interaksi di mana kanak-kanak boleh memberi makan haiwan tertentu seperti zirafah, rusa, dan kambing. </p>
+                <p>Pertunjukan haiwan seperti pertunjukan singa laut dan burung pemangsa adalah antara aktiviti yang menarik di zoo ini.</p>
+            
+            </div>
+
+            <div id="negeri-sembilan" class="state-content">
+                <h2>Negeri Sembilan</h2>
+                <p>Negeri Sembilan merupakan negeri yang terkenal dengan adat Minangkabau dan seni bina bumbung yang unik.Terdapat beberapa tempat pelancongan di Negeri Sembilan iaitu:</p>
+                <h3>1.Jelita Ostrich Farm</h3>
+                <p>Jelita Ostrich Farm pun menarik untuk dikunjungi terutamanya kalau anda suka aktiviti santai dengan elemen pendidikan.</p>
+                <p>Untuk pengetahuan anda, ladang ini adalah ladang burung unta pertama di Malaysia yang diiktiraf oleh Malaysia Book of Records. </p>
+                <img src="https://negerisembilan.attractionsinmalaysia.com/img/photoState/negerisembilan/JelitaOstrichFarm/5.jpg" alt="5.jpg" width="100%" height="100%">
+                <p>Di sini, anda boleh belajar tentang burung unta, dari fakta menarik seperti kelajuan larian mereka hingga proses pembiakan.</p>
+                <p>Anda juga boleh memberi makan burung unta, mencuba berdiri di atas telur burung unta dan bahkan menunggang burung unta jika berat anda kurang dari 75kg.</p>
+                <p>Selain burung unta, terdapat juga haiwan lain seperti kambing dan kuda poni. </p>
+                <h3>2.Pantai Port Dickson</h3>
+                <p>Satu destinasi pantai peranginan yang tidak perlu diperkenalkan lagi. Rata-rata yang baru pertama kali ingin bercuti ke Negeri Sembilan pasti akan memilih pantai Port Dickson sebagai destinasi pilihan. Bukan sahaja terkenal di kalangan pelancong tempatan malah turut menjadi tumpuan pelancong luar negara. Selain keindahan pantainya, faktor lokasinya yang boleh dikatakan pantai peranginan di Malaysia paling strategik dari KLIA, menjadikan destinasi ini pilihan pelancong luar untuk bercuti.</p>
+                <p>Pesisiran Pantai Port Dickson memang cukup panjang & mempunyai banyak kawasan-kawasan pantai tumpuan pelancong seperti Pantai Teluk Kemang, Pantai Tanjung Biru (Blue Lagoon), Pantai Saujana, Pantai Tanjung Gemuk & sebagainya. Selain itu juga, pilihan penginapan yang ada di sepanjang pantai Port Dickson sangat banyak samaada resort menarik tepi pantai, homestay, chalet bajet & juga penginapan yang berkonsepkan apartment.</p>
+                <img src="https://web14.bernama.com/storage/photos/4915a33da1a7e4051e40a5247eeb92486639c3f436022" alt="4915a33da1a7e4051e40a5247eeb92486639c3f436022.jpg" width="100%" height="100%">
+                <h3>3.Alive 3D Art Gallery</h3>
+                <p>Bagi mereka yang bercuti di Negeri Sembilan bersama keluarga ataupun bersama kawan-kawan, apa kata sekali sekala bersuka ria di sini. Alive 3D Art Gallery atau ada juga yang panggil Muzium 3D Port Dickson ini merupakan sebuah galeri yang menempatkan lukisan mural yang mempunyai kesan ilusi 3D & terletak di Bandar Dataran Segar, Lukut. Sekiranya anda lihat dari sudut tertentu, ianya kelihatan seakan ‘hidup’ & ‘timbul’. Tarikan mural dinding 3D yang ada di sini juga agak banyak sekitar 50 buah & anda boleh habiskan masa antara 1-2 jam bergantung kepada jumlah pengunjung semasa.</p>
+                <p>Destinasi ini sering menjadi kunjungan pelancong yang bercuti di Port Dickson untuk waktu bersuka ria bersama keluarga & sahabat. Lokasinya juga sangat mudah diakses & mempunyai ruangan parkir kereta yang sangat luas. Pengunjung perlu membuka kasut untuk masuk ke dalam galeri ini. Mujurlah, locker yang disediakan di sini untuk menyimpan kasut adalah percuma.</p>
+                <img src="https://res.klook.com/image/upload/w_1265,h_791,c_fill,q_85/w_80,x_15,y_15,g_south_west,l_Klook_water_br_trans_yhcmh3/activities/h5nrhjjemtsgtah4u0rw.webp" alt="h5nrhjjemtsgtah4u0rw.webp" width ="100%" height="100%">
+                <h3>4.Taman Negeri Kenaboi</h3>
+                <p>Satu destinasi yang kaya dengan khazanah hutan & terletak di Jelebu. Taman Negeri Kenaboi atau dahulunya dikenali dengan Taman Alam Liar merupakan satu destinasi yang sangat ideal untuk mereka yang suka meredah hutan, lakukan aktiviti di sungai, melihat pemandangan jeram & juga mendaki gunung. Destinasi ini cukup sinonim sebagai starting point untuk mendaki ke Gunung Besar Hantu yang mempunyai ketinggian 1462 meter dari aras laut.</p>
+                <p>Sungai Kenaboi ini tidaklah terlalu deras & sangat sesuai untuk dijadikan destinasi pengembaraan berkumpulan untuk melakukan tube rafting atau berkayak tiub. Selain itu, tarikan pokok-pokok & tumbuhan liar yang ada di Taman Negeri Kenaboi pasti tidak mengecewakan anda. Terdapat banyak spesis tumbuhan yang sering menjadi sasaran kaki fotografi makro seperti orkid liar, paku pakis, tumbuhan herba & juga pokok bunga palma.</p>
+                <img src="https://resizer-vortals.eco.astro.com.my/tr:w-auto,h-auto,q-80,f-webp/https://img.astroawani.com/2023-07/81688525396_TamanNegeriKenaboi.jpg" alt="81688525396_TamanNegeriKenaboi.webp" width="100%" height="100%">
+                <h3>5. Masjid Jamek Seremban</h3>
+                <p>Masjid Jamek Seremban Negeri Sembilan ini adalah masjid tertua di Seremban. </p>
+                <p>Masjid ini terkenal dengan seni bina uniknya yang tidak mengikut tradisi Minangkabau seperti kebanyakan bangunan lain di Negeri Sembilan, tetapi lebih mirip kepada reka bentuk masjid di Melaka, seperti Masjid Kampung Hulu. </p>
+                <img src="https://assets.hmetro.com.my/images/articles/02hmjamekkk_1619908812.jpg" alt = "02hmjamekkk_1619908812.jpg" width="100%" height="100%">
+                <p>Seni binanya yang unik menjadikannya tarikan pelancong dan telah didaftarkan di bawah Akta Warisan Kebangsaan 2005.</p>
+                <h3>6.Teratak Za’ba</h3>
+                <p>Teratak Za’ba adalah sebuah muzium yang didedikasikan kepada Pendeta Za’ba. Muzium ini mempamerkan koleksi peribadi Za’ba seperti buku, surat tulisan tangan, songkok, destar, dan anugerah yang diterimanya sepanjang hayat.</p>
+                <img src ="https://static.where-e.com/Malaysia/Negeri_Sembilan/Teratak-Zaba_9ee5f209fa234c2d8e93692bd2b1fbec.jpg" alt ="Teratak-Zaba_9ee5f209fa234c2d8e93692bd2b1fbec.jpg" width="100%" height="100%">
+                <p>Siapa Pendeta Za’ba ni?</p>
+                <p>Pendeta Za’ba ialah tokoh terkenal dalam pendidikan, bahasa, dan sastera Melayu moden yang dikenali sebagai “Bapa Bahasa Melayu Moden”. </p>
+            </div>
+
+            <div id="melaka" class="state-content">
+                <h2>Melaka</h2>
+                <p>Melaka merupakan negeri Tapak Warisan Dunia UNESCO, kaya dengan sejarah Portugis, Belanda, dan Inggeris.Terdapat beberapa tempat pelancongan di Melaka iaitu:</p>
+                <h3>1.Kota A Famosa</h3>
+                <p>A’Famosa merupakan salah satu mercu tanda paling ikonik di Melaka. Ia adalah sebuah binaan kubu Portugis yang telah dibina pada abad ke-16 (tahun 1512) dan merupakan antara struktur Eropah tertua yang masih wujud di Asia Tenggara.</p>
+                <p>Walaupun kebanyakan strukturnya telah musnah, pintu masuk utama yang dikenali sebagai Porta de Santiago masih berdiri teguh. </p>
+                <p>Kubu ini melambangkan zaman penjajahan Portugis di Melaka dan menjadi tarikan utama bagi penggemar sejarah.</p>
+                <p>Abadikan kenangan dengan mengambil gambar kenangan bersama kubu yang telah berusia lebih kurang 500 tahun ini.</p>
+                <img src="https://melaka.96network.com/wp-content/uploads/2022/05/afamosa-melaka-1-1024x768.jpg" alt="afamosa-melaka-1-1024x768.jpg" width="100%" height="100%">
+                <h3>2.Menara Taming Sari</h3>
+                <p>Menara Taming Sari adalah menara pemerhatian berputar yang memberikan pemandangan panorama 360 darjah Bandar Melaka. Anda boleh melihat gambaran keseluruhan bandaraya bersejarah ini di menara setinggi 110 meter ini. </p>
+                <p>Keunikan menara ini ialah; ia berputar perlahan-lahan semasa naik dan turun, membolehkan pengunjung menikmati pemandangan dari pelbagai sudut. </p>
+                <img src="https://sericosta.com.my/wp-content/uploads/elementor/thumbs/Menara-Taming-Sari-q9mqiyezl2i8r8x7tm0c53fg2eab9wk8vu4gdskz98.webp" alt="Menara-Taming-Sari-q9mqiyezl2i8r8x7tm0c53fg2eab9wk8vu4gdskz98.webp" width="100%" height="100%">
+                <h3>3.Muzium Maritim Melaka</h3>
+                <p>Sekiranya anda berminat dengan sejarah pelayaran dan perdagangan di Melaka, anda wajib berkunjung ke Muzium Maritim Melaka atau juga dikenali sebagai Muzium Samudera.</p>
+                <p>Seperti yang dinyatakan di atas, ia terletak di kaki Bukit St. Paul dan sangat mudah diakses dengan hanya berjalan kaki.</p>
+                <img src="https://lh7-us.googleusercontent.com/docsz/AD_4nXc9deJcNupTPzE3-Pfc3I9sry57AOUx0X8BAg32d1sHLVzcTNTcJESwKDNUqCy6Y3IFSWYlyX5px5d26rS-76-3e1NilUjESlicoWuOeMt3MUdwn8SofhuqUa3anhCLGrAcC4MoSfb9Km-sIn-2piVRK9g?key=UX3Hot2OELSkLPhuE-ssDA" alt="unnamed-2.png" width="100%" height="100%">
+                <p>Muzium Maritim Melaka ini ‘ditempatkan’ di dalam sebuah replika kapal Portugis Flor de la Mar. Ia mempamerkan model kapal, peralatan pelayaran dan artifak yang berkaitan dengan sejarah perdagangan maritim Melaka.</p>
+                <h3>4.Melaka River Cruise</h3>
+                <p>Melaka River Cruise menawarkan pengalaman menyusuri Sungai Melaka dengan bot. Anda boleh menikmati pemandangan bandaraya Melaka daripada perspektif yang berbeza. </p>
+                <img src="https://www.malaysia.travel/mt-flmngr/files/Melaka-River-Cruise/Melaka-River-cruise5.jpg" alt="Melaka-River-cruise5.webp" width="100%" height="100%">
+                <p>Sepanjang perjalanan, anda akan melihat bangunan-bangunan bersejarah, mural-mural menarik, dan kehidupan penduduk tempatan di tebing sungai. </p>
+                <p>Jika anda memandu ke jeti, berhenti di jeti Spice Garden (Taman Rempah), di mana anda akan menemui tempat letak kereta yang besar bersebelahan dengan tempat letak kereta yang luas untuk kenderaan anda.</p>
+                <h3>5.Perigi Hang Tuah</h3>
+                <p>Hang Tuah bukan satu nama yang asing lagi untuk negeri Melaka. Hang Tuah adalah salah seorang daripada lima pahlawan Melayu yang terkenal dengan keberanian dan kepintarannya, serta menjadi orang kepercayaan Sultan Melaka. </p>
+                <p>Terdapat sebuah perigi bersejarah yang dikatakan telah digali oleh Hang Tuah dan digelar sebagai Perigi Hang Tuah. </p>
+                <img src="https://assets.bharian.com.my/images/articles/Rosli_Mohamadperigit_1549788096.jpg" alt="Rosli_Mohamadperigit_1549788096.jpg" width="100%" height="100%">
+                <p>Menurut cerita rakyat, perigi ini tidak pernah kering walaupun pada musim kemarau dan airnya dikatakan mempunyai kuasa penyembuhan.</p>
+                <p>Tempat ini menarik bagi mereka yang ingin mengetahui lebih lanjut tentang sejarah dan legenda tempatan.</p>
+                <h3>6.Stadthuys</h3>
+                <p>Dengan warna merah bata dan seni bina kolonial yang menawan, Stadthuys adalah salah satu destinasi wajib dikunjungi di Melaka. </p>
+                <p>Bangunan yang terletak di tengah-tengah Bandar Hilir adalah merupakan bangunan peninggalan Belanda yang telah berusia lebih dari 300 tahun. </p>
+                <img src="https://malacca.attractionsinmalaysia.com/img/photoState/malacca/theStadthuys/1.jpg" alt="1.jpg" width="100%" height="100%">
+                <p>Ia kini berfungsi sebagai Muzium Sejarah dan Etnografi yang menampilkan pelbagai pameran tentang sejarah Melaka dan kehidupan masyarakat Melayu tradisional. </p>
+                <p>Di sini, anda boleh melihat pelbagai koleksi menarik termasuk pakaian tradisional, peralatan domestik, dan dokumen bersejarah yang memberikan gambaran tentang kehidupan di Melaka pada zaman dahulu.</p>
+            </div>
+
+            <div id="johor" class="state-content">
+                <h2>Johor</h2>
+                <p>Johor merupakan negeri pintu masuk selatan Malaysia, menawarkan tarikan moden dan taman semula jadi yang luas.Terdapat beberapa tempat pelancongan di Johor iaitu:</p>
+                <h3>1.Taman Tema Legoland Malaysia</h3>
+                <img src="https://www.kkday.com/en/blog/wp-content/uploads/featured_legoland-1170x680.jpg" alt="featured_legoland-1170x680.jpg" width="100%" height="100%">
+                <p>Taman Tema Legoland Malaysia ini terletak di Iskandar Puteri, Johor.  Apa yang menarik mengenainya adalah, ia merupakan taman tema Lego pertama di Asia Tenggara! </p>
+                <p>Ada lebih 40 tarikan dan aktiviti yang memang sesuai untuk semua peringkat umur. Budak-budak confirm seronok, orang dewasa pun takkan rasa bosan bila berkunjung ke sini.</p>
+                <p>Kalau rasa tak cukup sehari untuk main semua tarikan yang ada, anda boleh bermalam di Legoland Hotel yang betul-betul bersebelahan dengan taman tema ini. </p>
+                <h3>2.Zoo Johor</h3>
+                <p>Zoo Johor merupakan salah satu zoo tertua di Malaysia, terletak hanya beberapa minit dari pusat bandar Johor Bahru. </p>
+                <img src="https://mediadigitaljohor.gov.my/v1/wp-content/uploads/2024/08/a42ebce9-c343-4d24-a05d-71e964fc3e8b-1500x1000.jpeg" alt="a42ebce9-c343-4d24-a05d-71e964fc3e8b-1500x1000.jpg" width="100%" height="100%">
+                <p>Dengan pelbagai pembaharuan, Zoo Johor pasti akan memikat hati pengunjung dengan landskap yang lebih segar, ruang pameran haiwan yang lebih baik dan kemudahan yang lebih mesra pengunjung. </p>
+                <p>Zoo ini menawarkan pengalaman yang lebih interaktif dan mendidik, menjadikan setiap lawatan lebih menyeronokkan dan bermakna, terutamanya untuk keluarga dan pencinta alam.</p>
+                <h3>3.Adventure Waterpark Desaru Coast</h3>
+                <p>Adventure Waterpark Desaru Coast adalah sebuah taman tema yang terletak di Pantai Desaru. Ia menawarkan pelbagai aktiviti air yang menarik dan mampu memacu adrenalin pengunjung yang mencubanya. </p>
+                <img src="https://gt-media-assets.s3.ap-southeast-1.amazonaws.com/gtforge/live/R0152830J0/BannerDesktopNew.jpg" alt="BannerDesktopNew.jpg" width="100%" height="100%">
+                <p>Taman tema air ini sesuai untuk seisi keluarga dengan pelbagai pilihan tarikan untuk semua peringkat umur termasuk kanak-kanak. Kemudahan yang disediakan juga sangat lengkap.</p>
+                <p>Anda tidak perlu risaukan apa-apa apabila berkunjung ke sini, hanya bawa barang keperluan asas dan bersedia untuk berseronok!</p>
+                <h3>4.Johor Premium Outlets</h3>
+                <p>Hah, bagi kaki shopping, jangan lepaskan peluang berkunjung ke Johor Premium Outlets ini yang juga merupakan salah satu tempat menarik di Johor.</p>
+                <p>Di sini, anda boleh jumpa pelbagai jenama terkenal dengan harga diskaun yang menarik. Dengan lebih daripada 150 butik serta kedai mewah, anda boleh berbelanja sepuasnya!</p>
+                <img src="https://res.klook.com/image/upload/c_crop,h_1437,w_3000,x_0,y_399/w_1265,h_791,c_fill,q_85/w_80,x_15,y_15,g_south_west,l_Klook_water_br_trans_yhcmh3/activities/rcfck8ko324yp3pamxza.webp" alt="rcfck8ko324yp3pamxza.webp" width="100%" height="100%">
+                <p>Selain itu, suasana membeli-belah yang selesa dan pelbagai pilihan makanan sedap menjadikan JPO tempat yang ideal untuk pengunjung mencuci mata sambil berbelanja. </p>
+                <p>Lokasinya yang strategik, hanya satu jam dari Singapura dan tiga jam dari Kuala Lumpur, menjadikannya destinasi popular bagi pelancong luar dan penduduk tempatan. </p>
+                <h3>5.Laman Mahkota Istana Bukit Serene</h3>
+                <p>Laman Mahkota Istana Bukit Serene juga salah satu tarikan di Johor yang tidak boleh dilepaskan. Ia terkenal dengan pemandangan indah dan mercu tanda ikonik untuk negeri Johor. </p>
+                <img src="https://ecentral.my/wp-content/uploads/2024/09/image-31-1024x768.png" alt="image-31-1024x768.png" width="100%" height="100%">
+                <p>Laman Mahkota Istana Bukit Serene adalah sebuah dataran yang menampilkan mahkota besar yang menjadi simbol kebesaran dan sejarah Kesultanan Johor. </p>
+                <p>Terletak berhampiran dengan Istana Bukit Serene, tempat ini sering menjadi tumpuan pelancong atau penduduk tempatan untuk mengambil gambar dan bersantai. </p>
+                <h3>6.Bangunan Sultan Ibrahim</h3>
+                <p>Jika anda sukakan sejarah dan seni bina bangunan, anda pasti seronok berkunjung ke Bangunan Sultan Ibrahim ini. Ia merupakan salah satu tarikan utama di Johor Bahru,</p>
+                <img src="https://ecentral.my/wp-content/uploads/2024/09/image-24.png" alt="image-24.png" width="100%" height="100%">
+                <p>Bangunan ini kaya dengan sejarah dan dibina dengan menggabungkan seni bina kolonial dan Melayu dengan reka bentuk Saracenic. Kalau ambil gambar berlatarbelakangkan bangunan ini memang lawa sangat. </p>
+                <p>Tambahan lagi, bangunan ini mudah diakses dan berdekatan dengan beberapa tarikan lain. Ini menjadikannya destinasi yang ideal untuk dilawati dan diterokai. </p>
+            </div>
+
+            <div id="pahang" class="state-content">
+                <h2>Pahang</h2>
+                <p>Pahang merupakan negeri terbesar di Semenanjung, menempatkan taman negara dan pusat peranginan tanah tinggi.Terdapat beberapa tempat pelancongan di Pahang iaitu:</p>
+                <h3>1.Genting Highland</h3>
+                <p>Terletak hanyalah 45 minit dari Kuala Lumpur, Genting Highland adalah pusat peranginan dan hiburan yang menjadi kegemaran ramai warga kota setiap kali tiba hari cuti. Apa yang tiada di Genting? Segala keseronokan yang dapat menghilangkan beban fikiran ditawarkan di sini.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2019/04/Genting-Highlands-Pahang.jpg.webp" alt="Genting-Highlands-Pahang.jpg.webp" width="100%" height="100%">
+                <p>Dari pengalaman melihat kelip-kelip yang penuh dengan magikal, aktiviti flying fox yang memacu adrenalin sehingga ke tahap maksimum, taman tema indoor dan outdoornya yang sangat menyeronokkan hinggalah kepada pengalaman bershoppingnya.</p>
+                <p>Genting Highland sememangnya terapi untuk sesiapa sahaja yang ingin menghilangkan tekanan dan berseronok bersama keluarga.</p>
+                <h3>2.Cameron Highland</h3>
+                <p>Cameron Highland adalah sebuah kawasan yang meliputi beberapa buah pekan berbeza iaitu Kampung Raja, Tanah Rata, Tringkap, Brinchang dan Ringlet.</p>
+                <p>Kawasan tanah tinggi ini dinamakan Cameron Highland yang merupakan nama kepada penerokanya iaitu Sir William Cameron. Sejak dari penemuannya, ramai penjajah British menjadikan lokasi ini sebagai tempat percutian mereka pada suatu ketika dulu.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2016/10/Cameron-Highland-Tea-Fields-by-Will-Ellis-Content.jpg.webp" alt="Cameron-Highland-Tea-Fields-by-Will-Ellis-Content.jpg.webp" width="100%" height="100%">
+                <p>Dengan aliran zaman dari masa ke masa, semakin banyak tarikan yang wujud di sekitar Cameron. Antaranya adalah Taman Rama-Rama Kea Farm, Muzium Time Tunnel, Cactus Valley, Lavender Garden, Air Terjun Parit dan banyak lagi!</p>
+                <p>Tapi jangan lupa untuk melawat ladang-ladang yang banyak terbentang luas di sekitar Cameron ni seperti ladang teh, anggur, strawberry dan lain-lain lagi!</p>
+                <h3>3.Taman Negara Pahang</h3>
+                <p>Taman Negara Pahang adalah hutan simpan yang terbesar di Semenanjung Malaysia yang telah pun berusia lebih daripada 150 juta tahun! Sudah semestinya cukup kaya dengan flora dan fauna.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2019/04/Taman-Negara-Pahang.jpg.webp" alt="Taman-Negara-Pahang.jpg.webp" width="100%" height="100%">
+                <p>Untuk meneroka sekitar taman rimba ini anda boleh berjungle trekking atau menyelusuri sungai dengan menaiki bot yang disediakan.</p>
+                <p>Selain jungle trekking dan menyelusuri sungai, aktiviti lain yang boleh anda lakukan di sekitar Taman Negara ini seperti melalui canopy walkway, melawat perkampungan orang asli, meneroka gua, melawat kawasan air terjun dan banyak lagi!</p>
+                <h3>4.Pantai Teluk Chempedak</h3>
+                <p>Tidak jauh dari bandaraya Kuantan yang sentiasa sibuk dengan pelbagai aktiviti adalah sebuah lokasi yang dapat membawa anda kembali kepada ketenangan sebenar iaitu Pantai Teluk Chempedak.</p>
+                <p>Di sini anda boleh bersantai bersama keluarga dan merasai kelembutan pasir di telapak kaki.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2019/04/Pantai-Teluk-Chempedak-Pahang.jpg.webp" alt="Pantai-Teluk-Chempedak-Pahang.jpg.webp" width="100%" height="100%">
+                <p>Anda juga boleh menyewa beg angin yang kelihatan seakan-akan bean bag untuk menikmati panorama pantai dalam keadaan lebih chill. Anak-anak pula boleh berseronok bermain layang-layang sepuas hati mereka.</p>
+                <p>Dah puas menyaksikan keindahan yang terpancar di sekitar kawasan pantai ini? Anda boleh menghilangkan dahaga dan lapar dengan melawati medan selera dan restoran fast food yang terletak tidak jauh dari sini.</p>
+                <h3>5.Bukit Tinggi</h3>
+                <p>Kalau anda betul-betul nak menjejaki semua tarikan yang menarik di sekitar Pahang ini, Bukit Tinggi adalah salah satu destinasi yang tak patut dilepaskan.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2019/04/Bukit-Tinggi-Pahang.jpg.webp" alt="Bukit-Tinggi-Pahang.jpg.webp" width="100%" height="100%">
+                <p>Kalau  Bukit Fraser dapat membuat anda merasa seperti berada di England, Bukit Tinggi pula adalah peluang untuk anda merasai suasana persis di dalam kawasan perkampungan Perancis.</p>
+                <p>Siapa sangka, dengan lokasi yang tidak begitu jauh dari KL ini terletaknya sebuah tarikan yang menawarkan keindahan tak terkata dan padat dengan pelbagai tarikan menarik lain seperti Rabbit Farm, Japanese Village, Colmar Adventure Park, Horse Trail Rides dan banyak lagi.</p>
+                <h3>6.Bukit Fraser</h3>
+                <p>Tak perlu ke negara Eropah untuk menikmati udara sejuk dan melihat seni bina yang indah, kerana pakej lengkap seperti berada di luar negara ini ditawarkan di Bukit Fraser.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2019/04/Bukit-Fraser-Pahang-Image.jpg.webp" alt="Bukit-Fraser-Pahang-Image.jpg.webp" width="100%" height="100%">
+                <p>Dengan suhu serendah 17 ke 24 darjah celsius yang tidak ubah seperti berada di dalam aircond, anda turut disajikan dengan pemandangan yang menarik di mana bangunan-bangunan di sekitar memiliki reka bentuk seperti binaan yang terdapat di England, cukup sesuai dengan gelaran yang diberikan kepada Bukit Fraser sebagai ‘The Little England of Malaysia.’</p>
+                <p>Selain ini semua, Bukit Fraser turut menawarkan banyak lagi tarikan menarik lain untuk anda sekeluarga lawati seperti Hemmant Trail Fraser Hil, Menara Jam Bukit Fraser, Air Terjun Jeriau, Taman Flora Bukit Fraser, The Paddock  Fraser Hill, Bird Interpretive Centre dan banyak lagi!</p>
+            </div>
+
+            <div id="terengganu" class="state-content">
+                <h2>Terengganu</h2>
+                <p>Terengganu merupakan negeri yang terkenal dengan budaya Melayu yang kukuh, seni bina tradisional, dan pulau-pulau yang cantik.Terdapat beberapa tempat pelancongan di Terengganu iaitu:</p>
+                <h3>1.Taman Tamadun Islam</h3>
+                <p>Taman Tamadun Islam seperti namanya, di sini anda dapat melihat antara bukti kejayaan Islam sebagai sebuah agama yang membawa kepada kemajuan melalui replika-replika tarikan yang terkenal dalam dunia Islam.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2019/04/Taman-Tamadun-Islam-Terengganu.jpg.webp" alt="Taman-Tamadun-Islam-Terengganu.jpg.webp" width="100%" height="100%">
+                <p>Antara replika popular disini adalah Istana Alhambra, Kota Lama Islam Aleppo, Kubah As Skahrah dan banyak lagi dengan jumlah 21 buah replika kesemuanya.</p>
+                <h3>2.Masjid Kristal</h3>
+                <p>Melihat daripada binaannya jelas terpancar nilaian masjid indah ini yang mencecah sehingga jutaan ringgit. Dibina dengan hanya menggunakan besi, kaca dan kristal, Masjid Kristal ini memiliki keunikannya yang tersendiri sehingga digelar sebagai salah sebuah masjid yang terindah di Terengganu.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2019/04/Masjid-Kristal-Terengganu.jpg.webp" alt="Masjid-Kristal-Terengganu.jpg.webp" width="100%" height="100%">
+                <p>Seri keindahannya masjid ini disempurnakan lagi dengan kedudukannya yang terletak bersebelahan Sungai Terengganu.</p>
+                <p>Sekiranya anda ingin menyaksikan keindahan sebenar masjid ini, waktu yang terbaik adalah setelah terbenamnya matahari ketika mana ianya dilimpahi cahaya warna-warni yang dapat memukau pandangan.</p>
+                <h3>3.Pulau Perhentian</h3>
+                <p>Tahukah anda yang sebenarnya Pulau Perhentian terdiri daripada 2 buah pulau iaitu Pulau Perhentian Besar dan Pulau Perhentian Kecil?</p>
+                <p>Tak kisahlah yang mana pun pilihan anda, kedua-duanya memiliki daya tarikan masing-masing sehinggakan pernah disenaraikan sebagai salah sebuah destinasi yang terindah di dunia oleh CNN.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2019/04/Pulau-Perhentian-Kecil.jpg.webp" alt="Pulau-Perhentian-Kecil.jpg.webp" width="100%" height="100%">
+                <p>Sebagai info sebelum anda ke sini, Pulau Perhentian Besar menawarkan suasana yang lebih privasi. Manakala Pulau Perhentian Kecil pula lebih meriah terutama sekali di bahagian Pantai Panjang yang sentiasa aktif dengan bermacam jenis aktiviti.</p>
+                <p>Di samping itu, Pulau Perhentian Kecil juga menawarkan banyak penginapan bajet bagi anda yang ingin berjimat.</p>
+                <h3>4.Pulau Redang</h3>
+                <p>Pulau Redang adalah sebuah destinasi yang paling terkenal di Terengganu. Mana tidaknya, di sini anda akan dihidangkan dengan keindahan perairan jernih yang kaya dengan terumbu karang yang dikatakan mencecah sehingga 500 jenis!</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2019/04/Pulau-Redang-Terengganu.jpg.webp" alt="Pulau-Redang-Terengganu.jpg.webp" width="100%" height="100%">
+                <p>Pulau ini juga turut menawarkan banyak tempat penginapan yang menarik bukan sahaja untuk keluarga tapi juga bagi anda yang datang untuk berbulan madu.</p>
+                <p>Untuk ke sini, masa yang diambil dengan menggunakan bot yang disediakan di Jeti Shahbandar dengan perjalanan yang memakan masa sekitar 1 jam setengah. Sekiranya anda bertolak dari Jeti Marang pula hanyalah dalam 45 minit.</p>
+                <h3>5.Masjid Abidin (Masjid Putih)</h3>
+                <p>Terletak di tengah-tengah bandaraya Kuala Terengganu, siapa pun tak akan terlepas pandang bangunan Masjid Abidin ataupun Masjid Putih ini. Bangunan ini dikatakan sebagai binaan masjid yang tertua di Terengganu.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2019/04/Masjid-Abidin-Terengganu.jpg.webp" alt="Masjid-Abidin-Terengganu.jpg.webp" width="100%" height="100%">
+                <p>Dibina pada tahun 1793 oleh Sultan Zainal Abidin II, masjid ini pada asalnya didirikan dengan menggunakan kayu sebelum diubahsuai dengan batu yang lebih kukuh pada tahun 1852.</p>
+                <h3>6.Chinatown</h3>
+                <p>Terletak di sepanjang Jalan Bandar yang dulunya dikenali sebagai Jalan Kampung Cina, Chinatown adalah sebuah bandar kecil namun kemeriahannya tidak ubah seperti di bandar besar lain.</p>
+                <p>Setiap pelusuk bandar ini meriah dengan warna-warni dan kehadiran pengunjung yang tidak putus-putus.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2019/04/Chinatown-Kuala-Terengganu-Gambar.jpg.webp" alt="Chinatown-Kuala-Terengganu-Gambar.jpg.webp" width="100%" height="100%">
+                <p>Yang menariknya, di sebalik rumah-rumah kedai klasik yang persis di bandaraya Melaka ini, turut terdapat street art pada dinding-dinding yang menambahkan lagi keceriaannya.</p>
+                <p>Seni lukisan yang dapat dilihat di sekitar Chinatown ini terbahagi kepada beberapa bahagian iaitu Lorong Penyu, Lorong Kenangan, Lorong Warisan Dunia dan banyak lagi.</p>
+             </div>
+
+            <div id="kelantan" class="state-content">
+                <h2>Kelantan</h2>
+                <p>Kelantan merupakan sebuah negeri dengan warisan budaya Melayu yang kaya, terkenal dengan kraftangan dan masakan unik.Terdapat beberapa tempat pelancongan di Kelantan iaitu</p>
+                <h3>1.Pasar Siti Khadijah</h3>
+                <p>Siapa tak kenal pasar yang mahsyur di Kelantan ni, di sinilah tempat membeli-belah untuk wanita.</p>
+                <p>Bermacam-macam benda yang dijual di Pasar Siti Khadijah ini, dari barangan kraftangan, pakaian, barang kemas, alat solek, barang sulaman, permainan dan macam-macam lagi, bukan setakat barangan, malahan makanan pun pelbagai jenis seperti kuih-muih Kelantan, keropok, dodol, serunding, rempah ratus dan lain-lain.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2017/07/Pasar-Siti-Khadijah.jpg.webp" alt="Pasar-Siti-Khadijah.jpg.webp" width="100%" height="100%">
+                <p>Kalau nak membeli-belah di sini, anda akan mendapat harga yang special kalau membeli secara borong, bolehlah beli untuk saudara-mara atau geng-geng pejabat, kalau nak murah lagi, anda boleh cuba untuk bertawar-menawar dengan peniaga.</p>
+                <p>Kalau dah penat mencuci mata melihat barang-barang di pasar ni, anda boleh menjamu selera di medan selera yang terdapat di tingkat satu bangunan ini.</p>
+                <p>Boleh rambang mata anda melihat kepelbagaian jenis makanan yang terdapat di sini seperti laksam Kelantan, mee celup, nasi atau mee sup perut, pergh semua sedap-sedap, mesti puas punyalah!</p>
+                <h3>2.Muzium Kraftangan</h3>
+                <p>Terletak di pusat bandar Kota Bharu, kalau anda datang melancong ke negeri ini, memang wajib untuk anda singgah ke muzium ini kerana di sini anda dapat melihat pelbagai jenis hasil tangan kreatif dan barangan tradisional Kelantan.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2017/07/Muzium-Seni-Kelantan.jpg.webp" alt="Muzium-Seni-Kelantan.jpg.webp" width="100%" height="100%">
+                <p>Barangan-barangan ini boleh dijadikan hiasan di rumah anda kalau anda ingin mewujudkan suasana klasik di mana-mana sudut rumah dengan barangan seperti songket, ukiran kayu, buluh, raga, anyaman rotan dan bermacam lagi jenis cenderamata.</p>
+                <h3>3.Pantai Cahaya Bulan</h3>
+                <p>Sebuah lokasi pelancongan yang perlu dilawati sekiranya ke Kelantan. Sangat seronok untuk bersiar-siar bersama keluaga di waktu petang sambil menikmati pemandangan matahari terbenam.</p>
+                <p>Lagi syok kalau anda melepak di pantai sambil menikmati jagung rebus yang banyak dijual sepanjang perjalanan dari Kota Bharu ke pantai ini.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2017/07/Pantai-Cahaya-Bulan.jpg.webp" alt="Pantai-Cahaya-Bulan.jpg.webp" width="100%" height="100%">
+                <p>Dah puas makan jagung, boleh rasa ‘colek’ atau air kelapa yang dijual di tepi pantai pula, baru terasa nikmat bersantai di tepi Pantai Cahaya Bulan yang indah ni.</p>  
+                <p>Anak-anak juga boleh bermain layang-layang yang turut dijual di sini. Kemudahan seperti surau dan tandas awam tersedia untuk orang kegunaan orang ramai.</p>
+                <h3>4.Jambatan Keretapi Guillemard</h3>
+                <p>Jambatan yang diperbuat daripada besi, Jambatan Keretapi Guillemard adalah sebuah jambatan keretapi yang terpanjang di Malaysia.</p>
+                <p>Dibina pada tahun 1920 dan siap pada bulan Julai 1924, jambatan ini merentasi Sungai Kelantan iaitu dari Paloh Rawa, Machang sehinggalah ke Kursial di Tanah Merah.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2017/07/Jambatan-Keretapi-Guillemard.jpg.webp" alt="Jambatan-Keretapi-Guillemard.jpg.webp" width="100%" height="100%">
+                <p>Bukan hanya kerana statusnya sebagai jambatan keretapi terpanjang di Malaysia, tapi juga kerana warna hitam jambatan ini yang membangkitkan aura klasik, cukup menarik untuk dijadikan subjek atau latar belakang foto anda.</p>
+                <h3>5.Masjid Brunei (Masjid Terapung Pasir Mas)</h3>
+                <p>Masjid Brunei yang turut digelar sebagai Masjid Terapung Pasir Mas adalah sebuah masjid yang dibina pada tahun 1970-an sebagai lambang persahabatan antara bekas Menteri Besar Kelantan, Datuk Muhamed bin Nasir dengan Sultan Brunei, Sultan Hassanal Bolkiah pada ketika itu.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2017/07/Masjid-Terapung-Pasir-Mas-Kelantan.jpg.webp" alt="Masjid-Terapung-Pasir-Mas-Kelantan.jpg.webp" width="100%" height="100%">
+                <p>Terletak di tepian Tasik Danau Tok Uban, pemandangan yang dapat disaksikan setibanya anda di sekitar kawasan masjid ini sungguh mempesonakan.</p>
+                <p>Keserian masjid ini ditambah lagi dengan seni binanya yang begitu indah dengan ilham daripada Asia Barat dan Melayu Brunei klasik serta warnanya yang putih bersih.</p>
+                <h3>6.Muzium Negeri Kelantan</h3>
+                <p>Bangunan muzium ini pada asalnya adalah pejabat Majlis Perbandaran Kota Bharu, namun pada 6 Ogos 1990, bangunan ini telah dirasmikan sebagai Muzium Negeri Kelantan oleh Kebawah Duli Yang Maha Mulia Al-Sultan Kelantan.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2017/07/Muzium-Negeri-Kelantan.jpg.webp" alt="Muzium-Negeri-Kelantan.jpg.webp" width="100%" height="100%">
+                <p>Bahagian dalam muzium ini telah disusun atur yang mana bahagian pertama menunjukkan sejarah negeri Kelantan dari zaman dahulu sehingga ke zaman moden.</p>
+                <p>Di bahagian yang seterusnya pula yang terletak di tingkat atas terdapat pameran seni budaya Kelantan seperti makyong, wayang kulit, rebana ubi dan lain-lain.</p>
+            </div>
+
+            <div id="sarawak" class="state-content">
+                <h2>Sarawak</h2>
+                <p>Sarawak merupakan negeri terbesar di Malaysia dan terkenal dengan kepelbagaian etnik, gua-gua besar, dan hutan hujan yang luas.Terdapat beberapa tempat pelancongan di Sarawak iatu:</p>
+                <h3>1.Taman Negara Bako</h3>
+                <p>Taman Negara ini adalah yang terkecil di Sarawak, namun, ia menempatkan pelbagai jenis hidupan liar termasuklah monyet belanda yang memiliki hidung yang besar ataupun dipanggil monyet proboscis yang hanyalah terdapat di Borneo.</p>
+                <p>Di samping itu, terdapat juga pantai, laut, paya bukau dan kawasan air terjun untuk anda melakukan pelbagai aktiviti riadah.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2017/05/Bako-Natoinal-Park.jpg.webp" alt="Bako-Natoinal-Park.jpg.webp" width="100%" height="100%">
+                <p>Trek-trek yang terdapat di Taman Negara ini agak mencabar, jadi untuk kanak-kanak di bawah 12 tahun perlulah diawasi pergerakan mereka. Untuk menjalankan aktiviti di sini, anda perlulah menghubungi pihak Jabatan Perhutanan Sarawak terlebih dahulu.</p>
+                <h3>2.Taman Negara Mulu</h3>
+                <p>Taman Negara ini memiliki keadaan muka bumi yang agak luar biasa. Anda dapat melihat pelbagai jenis tarikan contohnya kejernihan lingkaran air batu dan gua batu kapur di Taman Negara ini.</p>
+                <p>Terdapat dalam lingkungan 3500 spesies tumbuhan vaskular yang tumbuh disini dan ia memiliki kawasan batu kapur yang paling kerap dijadikan kajian di dunia.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2017/05/Taman-Negara-Mulu.jpg.webp" alt="Taman-Negara-Mulu.jpg.webp" width="100%" height="100%">
+                <p>Terdapat pelbagai jenis tempat tinggal yang terdapat di sini seperti rainforest lodge, hostel, bangle dan rumah panjang.</p>
+                <p>Diingatkan juga bahawa perjalanan dari HQ ke gua yang menggunakan jambatan kayu adalah agak licin, anda juga perlu melalui anak tangga yang juga licin di dalam gua nanti, kemudian anda perlu merentasi anak sungai dan melalui kawasan berbecak dan berlintah, maka dinasihatkan agar anda menyediakan pakaian dan kasut yang sesuai untuk perjalanan ini.</p>
+                <h3>3.Tugu Kuching</h3>
+                <p>Tugu Kuching ini mewujudkan suasana yang unik kepada negeri Sarawak, memang tak sah sekiranya anda datang ke Sarawak tanpa bergambar dengan tugu-tugu kucing yang ada di sini.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2017/05/Tugu-Kuching.jpg.webp" alt="Tugu-Kuching.jpg.webp" width="100%" height="100%">
+                <p>Tugu ini berada di hadapan pusat membeli-belah dan hotel-hotel di Kuching.</p>
+                <p>Sebenarnya, nama Kuching ini diberi berdasarkan kisah bahawa pada zaman dahulu terdapat banyak kucing hutan yang wujud di sekitar sungai di situ ketika kawasan ini masih dipenuhi hutan.</p>
+                <h3>4.Taman Negara Niah</h3>
+                <p>Taman Negara Niah memiliki sebuah gua yang termasyur di dunia kerana di sinilah wujudnya penemuan yang penting dalam sejarah dunia dimana di dalam Gua Niah ini, pakar arkeologi telah menjumpai pelbagai bukti kewujudan awal kehidupan manusia di Asia Tenggara iaitu pada 40,000 tahun yang lampau.</p>
+                <p>Penemuan seperti lukisan batu, fosil manusia dan kayak kecil seperti keranda menjadi bukti bahawa gua ini pernah dijadikan sebagai kawasan perkuburan.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2017/05/Taman-Negara-Niah.jpg.webp" alt="Taman-Negara-Niah.jpg.webp" width="100%" height="100%">
+                <p>Selain daripada menerokai Gua Niah, terdapat banyak lagi aktiviti lain yang boleh dijalankan sebagai contoh jungle trekking melalui Madu Trail, jungle trekking melalui Bukit Kasut Trail, melawat Traders Cave, Kuala Gankira dan Rumah Chang.</p>
+                <p>Anda dinasihatkan untuk membawa lampu suluh, baju hujan atau payung, kasut dan pakaian yang bersesuaian untuk pendakian, penghalau nyamuk, serta topeng muka untuk mengelakkan bau najis kelawar.</p>
+                <h3>5.Fort Margherita</h3>
+                <p>Fort Margherita adalah sebuah struktur klasik yang telah didirikan pada tahun 1879 dengan tujuan untuk mengawal Sungai Kuching daripada kedatangan lanun.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2017/05/Fort-Margherita-Kuching-Sarawak.jpg.webp" alt="Fort-Margherita-Kuching-Sarawak.jpg.webp" width="100%" height="100%">
+                <p>Untuk pengetahuan anda, bangunan ini diberikan nama Fort Margherita sempena nama isteri kepada Charles Brooke, Ranee Margaret.</p>
+                <p>Semasa berada di sini, anda juga boleh melawat The Brooke Gallery yang mempamerkan pelbagai dokumen bersejarah, karya seni dari zaman pemerintahan Raja Putih dan pelbagai lagi artifak lain.</p>
+                <h3>6.Jambatan Darul Hana</h3>
+                <p>Nikmati pemandangan yang mengasyikkan di sekitar Jambatan Darul Hana. Dari jambatan ini, anda dapat menyaksikan pemandangan di sekitar Sungai Sarawak dan juga bandaraya Kuching dengan sepuas hati.</p>
+                <p>Anda juga tidak patut melepaskan peluang untuk melihat keindahan ketika matahari terbenam dari sini, sangat mengujakan.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2018/07/Jambatan-Darul-Hana.jpg.webp" alt="Jambatan-Darul-Hana.jpg.webp" width="100%" height="100%">
+                <p>Dah puas melihat pemandangan matahari terbenam? Jangan pulang lagi, kerana pada waktu malamlah bermulanya sebuah pemandangan yang jauh lebih menarik.</p>
+                <p>Ini kerana pada setiap pukul 8.30 malam terdapat persembahan cahaya laser yang disertai dengan iringan muzik di kawasan pancuran air. Memang rugi kalau terlepas!</p>
+            </div>
+
+            <div id="sabah" class="state-content">
+                <h2>Sabah</h2>
+                <p>Sabah merupakan negeri yang terkenal dengan gunung tertinggi di Asia Tenggara dan keindahan bawah laut yang menakjubkan.Terdapat beberapa tempat pelancongan di Sabah iaitu:</p>
+                <h3>1.Gunung Kinabalu</h3>
+                <p>Tarikan yang satu ini tidak asing lagi, Gunung Kinabalu yang merupakan puncak tertinggi di Malaysia.</p>
+                <p>Disebabkan statusnya, Gunung Kinabalu menjadi dambaan ramai kaki hiker yang ingin mencuba sesuatu yang ekstrem.</p>
+                <img src="https://i0.wp.com/theinspirasi.com/wp-content/uploads/2024/08/6-Fakta-Menarik-Tentang-Gunung-Kinabalu.jpg?fit=1200%2C628&ssl=1" alt="6-Fakta-Menarik-Tentang-Gunung-Kinabalu.webp" width="100%" height="100%">
+                <p>Pemandangan yang dapat dinikmati dari puncak gunung? Sukar diungkapkan dengan kata, terutama sekali ketika matahari mula membenamkan cahaya.</p>
+                <p>Jangan lupa untuk membawa banyak pakaian yang dapat menghangatkan badan termasuklah sarung tangan.</p>
+                <h3>2. Kolam Air Panas Poring (Poring Hot Spring)</h3>
+                <p>Di sini, anda bakal dikejutkan dengan bermacam aktiviti lain lagi yang dapat menceriakan percutian seperti menyertai canopy walk, melawati kawasan air terjun, melawati taman rama-rama dan muzium serangga, meneroka bat cave dan juga berjungle trekking. Keseronokan yang dapat dinikmati tanpa mengira usia.</p>
+                <p>Bagaimana pula dengan kolam air panasnya? Anda dapat merasai pengalaman berendam badan di dalam kolam air panas semula jadi yang berpunca dari gunung.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2017/09/Poring-Hot-Spring.jpg.webp" alt="Poring-Hot-Spring.jpg.webp" width="100%" height="100%">
+                <p>Airnya dikatakan memiliki kandungan sulfur yang mampu diserap badan untuk menghilangkan lenguh sendi.</p>
+                <p>Lebih sebab untuk datang ke sini? Kolam yang disediakan boleh digunakan tidak kira dewasa atau kanak-kanak, dan anda juga boleh memilih sama ada ingin mendapatkan mandian air panas atau sejuk.</p>
+                <h3>3.Desa Cattle Dairy Farm</h3>
+                <p>Desa Cattle Dairy Farm ini juga digelar sebagai New Zealand Kecil negeri Sabah kerana panorama sekelilingnya yang kelihatan seperti di negara orang Maori itu.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2017/09/Desa-Cattle-Dairy-Farm.jpg.webp" alt="Desa-Cattle-Dairy-Farm.jpg.webp" width="100%" height="100%">
+                <p>Pemandangan ladang lembu ini sangat menyejukkan mata dengan kehijauan rumputnya yang seluas pandangan mata.</p>
+                <p>Bukan itu sahaja, bukit-bukau di sekeliling ladang ini juga menjadikan pemandangan 100 kali lebih memukau sesiapa sahaja yang datang. Kalau dah datang ke sini, jangan lupa untuk membeli produk-produk tenusu hasil dari ladang ini, segar dan sedap!</p>
+                <h3>4.Taman Laut Tunku Abdul Rahman</h3>
+                <p>Jutaan tahun yang lalu, terjadinya satu fenomena alam di mana ais mencair sehingga mengubah paras laut dan memberi kesan kepada kawasan daratan untuk terbahagi kepada beberapa buah pulau yang terasing.</p>
+                <p>Inilah yang terjadi kepada lima buah pulau iaitu Pulau Gaya,  Pulau Sapi, Pulau  Manukan, Pulau Mamutik dan Pulau Sulug.</p>
+                <p>Kesemua gugusan pulau inilah yang membentuk Taman Laut Tunku Abdul Rahman. Daripada kesemua pulau ini, hanya empat buah pulau yang menjadi hotspot dalam kalangan para pelancong iaitu Pulau Gaya, Sapi, Manukan dan Mamutik.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2017/09/Tunku-Abdul-Rahman-National-Park-Image.jpg.webp" alt="Tunku-Abdul-Rahman-National-Park-Image.jpg.webp" width="100%" height="100%">
+                <p>Untuk menuju ke pulau-pulau ini, anda boleh mendapatkan bot dari Jesselton Point yang terletak di bandar Kota Kinabalu.</p>
+                <p>Sebelum ke sini, jangan lupa untuk membawa bekalan makanan dan minuman yang secukupnya kerana makanan yang dijual di pulau agak mahal.</p>
+                <p>5.Pulau Mabul</p>
+                <p>Pulau Mabul terkenal dalam kalangan para penyelam kerana ia terletak dekat dengan Pulau Sipadan yang merupakan destinasi terbaik untuk aktiviti ini.</p>
+                <p>Terletak hanya 15 km dari Sipadan, pulau yang berkeluasan 20 hektar ini ditumbuhi oleh pokok palma dan memiliki kawasan-kawasan pantai yang kecil.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2017/09/Pulau-Mabul.jpg.webp" alt="Pulau-Mabul.jpg.webp" width="100%" height="100%">
+                <p>Antara aktiviti menarik yang boleh dilakukan di sini adalah menyelam skuba di mana anda dapat menyaksikan pelbagai hidupan laut yang menarik seperti ikan katak, ikan kalajengking, jawfish dan banyak lagi yang unik dan menarik untuk dilihat.</p>
+                <h3>6.Kundasang War Memorial</h3>
+                <p>Mula dibuka pada tahun 1962, tapak memorial ini digunakan untuk memperingati wira-wira warga Australia, British dan masyarakat tempatan yang terbunuh sewaktu peperangan dunia kedua meletus.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2017/09/Kundasang-War-Memorial.jpg.webp" alt="Kundasang-War-Memorial.jpg.webp" width="100%" height="100%">
+                <p>Di sebalik memperingati wira-wira yang berani ini, anda dapat menikmati pemandangan indah taman-taman yang terdapat di sini yang berbeza tema untuk menggambarkan perbezaan kewarganegaraan wira-wira ini sepeti Taman Australia, Taman Inggeris, Taman Borneo dan akhir sekali ialah Taman & Kolam Renungan (Contemplation).</p>
+                <p>Kawasan persekitaran taman ini terjaga dengan baik sekali, ini memberikan ketenangan yang tak terkira kepada sesiapa sahaja yang datang.</p>
+            </div>
+
+            <div id="wplabuan" class="state-content">
+                <h2>Wilayah Persekutuan Labuan</h2>
+                <p>Wilayah Persekutuan Labuan merupakan sebuah pusat kewangan luar pesisir dan destinasi bebas cukai di Borneo.Terdapat beberapa tempat pelancongan di Labuan iaitu:</p>
+                <h3>1.Pantai Layang-Layang</h3>
+                <p>Sebuah pantai yang cukup indah terutama sekali ketika waktu matahari melabuhkan tirainya sekitar pukul 5.30 ke 6.30 petang.</p>
+                <p>Sambil menikmati pemandangan yang memukau ini anda boleh menikmati pelbagai jenis makanan yang dijual di tepi pantai ini seperti cendol, sate, air kelapa yang menyegarkan dan banyak lagi.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2018/01/Pantai-Layang-Layang.jpg.webp" alt="Pantai-Layang-Layang.jpg.webp" width="100%" height="100%">
+                <p>Bagi anda yang sukakan aktiviti menyelam, keindahan pemandangan di kawasan permukaan laut biru ini sama indahnya dengan flora dan fauna di dalam lautnya yang penuh warna-warni.</p>
+                <p>Cukup kaya dengan pelbagai jenis ikan, kerana ini jugalah Pantai Layang-Layang juga turut terkenal dalam kalangan kaki pancing.</p>
+                <h3>2.The Chimney Museum</h3>
+                <p>Setelah melalui jalan dengan pemandangan yang indah untuk sampai ke Muzium Chimney, anda akan disambut pula dengan kisah misteri yang menyelubungi muzium ini.</p>
+                <p>Misteri di sebalik muzium ini bukanlah sesuatu yang meremangkan bulu roma, tapi tentang fungsi menara chimney ini sendiri.</p>
+                <p>Walaupun diberikan nama chimney ataupun cerobong asap namun tiada kesan pembakaran yang ditemui pada dinding sebelah dalam menara ini.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2018/01/The-Chimney-Museum.jpg.webp" width="100%" height="100%">
+                <p>Ada juga yang mengatakan bahawa ia adalah sebuah rumah api kerana terletak di kawasan tanah tinggi dan kerana kewujudan sebuah pelabuhan di Lubung Temiang pada suatu ketika dahulu.</p>
+                <p>Teori yang lain pula mengandaikan yang menara ini mungkin juga sebuah menara jam, namun, di mana pula jamnya?</p>
+                <p>Menara yang pelik namun inilah yang menjadikan ia menarik untuk dilawati, tambahan lagi di kawasan sekitarnya merupakan tapak pelombongan arang dari tahun 1847 hingga 1911 sewaktu pemerintahan British.</p>
+                <h3>3.Muzium Marin Labuan</h3>
+                <p>Bangunan 2 tingkat yang berbentuk seperti kerang, Muzium Marin Labuan ini cukup menarik untuk dilawati bersama keluarga.</p>
+                <p>Bagi anda yang tidak berani menyelam di dalam air laut, di sinilah anda dapat mendekati flora dan fauna marin yang bukan sahaja daripada kawasan laut, malahan juga dari paya bakau</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2018/01/labuan-marine-museum.jpg.webp" alt="labuan-marine-museum.jpg.webp" width="100%" height="100%">
+                <p>Menempatkan lebih daripada 570 koleksi, lawatan ke muzium ini pasti membuat anda jatuh cinta dengan keindahan dan kekayaan spesies hidupan dalam laut, mungkin ramai yang nak jadi penyelam lepas ini?</p>
+                <p>Antara ruang pameran yang terdapat di sini adalah Seksyen Hidupan Marin, Seksyen Batu Karang, Maklumat Kapal Karam dan Seksyen Paya Bakau.</p>
+                <p>Di tingkat atas muzium ini pula mempamerkan banyak lagi maklumat tambahan yang lain yang melibatkan peralatan menyelam, peralatan memancing klasik dan moden, serta banyak lagi informasi berkaitan spesies hidupan marin.</p>
+                <h3>4.Muzium Labuan</h3>
+                <p>Bangunan Muzium Labuan yang terletak di Jalan Dewan ini sebenarnya telah dibina oleh  pihak British pada tahun 1950-an untuk dijadikan Pejabat Pentadbiran Kolonial British.</p>
+                <p>Selepas diambil alih oleh Jabatan Muzium Malaysia, pelbagai kerja konservasi telah dilakukan untuk dijadikan muzium yang penting di Labuan.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2018/01/Muzium-Labuan.jpg.webp" alt="Muzium-Labuan.jpg.webp" width="100%" height="100%">
+                <p>Antara pameran menarik yang terdapat di muzium ini adalah replika rumah suku Kadayan, artifak batu dari zaman neolitik yang ditemui di Pulau Burong dan koleksi senjata perang dunia.</p>
+                <p>Tak cukup dengan itu, anda juga dapat melihat dengan lebih dekat kerusi, meja dan pen yang telah digunakan oleh mantan Perdana Menteri Malaysia, Tun Dr. Mahathir B. Mohamed.</p>
+                <p>Nak tahu apa lagi yang ada di sini? Datanglah ke Muzium Labuan untuk melihat sendiri kekayaan koleksi dan informasinya.</p>
+                <h3>5.The Bird Park Labuan</h3>
+                <p>Tidak jauh dari Muzium Chimney, terletaknya The Bird Park Labuan dengan 3 buah kubah besar dikelilingi oleh lanskap flora yang indah.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2018/01/The-Bird-Park-Labuan.jpg.webp" alt="The-Bird-Park-Labuan.jpg.webp" width="100%" height="100%">
+                <p>Bagi anda yang suka melihat burung-burung yang dicipta dengan penuh warna-warni ini, dapatlah anda melihat dengan sepuas hati lebih daripada 580 spesies burung tanpa perlu membawa teropong yang berat.</p>
+                <p>Semuanya ada di sekeliling anda. Satu perasaan yang pasti mengujakan sesiapa sahaja.</p>
+                <h3>6. Masjid Jamek An’Nur</h3>
+                <p>Satu-satunya masjid yang terletak di Wilayah Persekutuan Labuan, Masjid Jamek An’Nur ataupun Masjid Negeri Wilayah Persekutuan Labuan adalah sebuah masjid yang dibina pada tahun 1980 dengan gabungan seni bina Melayu Brunei dan Turki.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2018/01/Masjid-Jamek-An%E2%80%99Nur.jpg.webp" alt="Masjid-Jamek-An’Nur.jpg.webp" width="100%" height="100%">
+                <p>Reka bentuknya yang agak futuristik menjadikan ia tarikan yang cukup terkenal dalam kalangan pelancong yang datang ke Labuan. Sebuah masjid yang cukup indah dan berbeza dari masjid yang lain. Jangan lepaskan peluang untuk singgah bersolat di sini.</p>
+            </div>
+
+            <div id="wpputrajaya" class="state-content">
+                <h2>Wilayah Persekutuan Putrajaya</h2>
+                <p>Wilayah Persektuan Putrajaya merupakan pusat pentadbiran Kerajaan Persekutuan Malaysia, terkenal dengan seni bina moden dan landskap yang terancang.Terdapat beberapa tempat pelancongan di Putrajaya iaitu:</p>
+                <h3>1.Masjid Putra</h3>
+                <p>Masjid Putrajaya merupakan binaan keagamaan yang tersergam indah dengan seni bina unik dan pastinya dapat menarik perhatian pengunjung beragama Islam malah pengunjung yang bukan Islam juga pasti terpikat untuk mengenali dan melihat secara dekat struktur bangunan tersebut.</p>
+                <p>Reka bentuk yang diilhamkan daripada pelbagai masjid dari luar negara termasuklah dari Iraq dan Morocco ini pastinya memberi kelainan berbanding masjid lain di Malaysia.</p>
+                <p>Di samping, kedudukan masjid ini yang strategik berdekatan dengan tasik memberikan sentuhan unsur alam yang menyamankan dan pastinya memberi ketenangan kepada pengunjung yang berhasrat untuk bercuti di Putrajaya.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2023/03/Masjid-Terapung-Putrajaya.webp" alt="Masjid-Terapung-Putrajaya.webp" width="100%" height="100%">
+                <p>Masjid Putrajaya juga mempunyai laluan pejalan kaki yang direka khas bagi memudahkan pegawai kerajaan untuk ke masjid. Laluan ini juga hanya dibuka ketika solat Jumaat sahaja. Justeru, istilah “masjid” sendiri sangat berkait rapat dengan nilai keagamaan yang pastinya membawa pengunjung untuk menikmati percutian yang penuh dengan kerohanian.</p>
+                <p>Reka bentuk masjid Putrajaya mempunyai laluan pejalan kaki yang berhubungan dengan bangunan sekitarnya mempunyai falsafah tersendiri bahawa keagamaan seharusnya tidak diasingkan dengan aktiviti harian mahupun pentadbiran.</p>
+                <h3>2.Taman Botani Putrajaya</h3>
+                <p>Taman Botani Putrajaya merupakan tempat yang perlu dikunjungi apabila melancong ke Putrajaya. Keunikan taman ini telah diakui dunia apabila diiktiraf sebagai salah satu daripada empat puluh buah taman yang tercantik di Asia.</p>
+                <p>Taman ini menempatkan tiga belas taman tema dan mempunyai lebih 700 jenis tumbuhan daripada pelbagai benua di dunia. Taman Botani Putrajaya menyediakan pilihan kepada pengunjung untuk menikmati keindahan dengan menelusuri laluan pejalan kaki atau menunggang basikal sewa yang tersedia.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2023/03/Taman-Botani-Putrajaya.webp" alt="Taman-Botani-Putrajaya.webp" width="100%" height="100%">
+                <p>Kemudahan ini pastinya menjamin keselesaan pengunjung semasa menikmati keindahan tumbuhan serta memberi peluang kepada pengunjung untuk mempelajari pelbagai jenis tumbuhan yang pastinya mempunyai khasiat tersendiri.</p>
+                <h3>3.Jambatan Seri Wawasan</h3>
+                <p>Jambatan Seri Wawasan atau dikenali juga sebagai Jambatan Putrajaya turut menjadi satu daya tarikan pelancong untuk datang ke Putrajaya.</p>
+                <p>Keunikan reka bentuknya seakan membawa para pengunjung merasai suasana yang berbeza di negara ini kerana jambatan tersebut merupakan satu-satu jambatan yang di reka sebegitu di negara ini.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2023/03/Jambatan-Seri-Wawasan.webp" alt="Jambatan-Seri-Wawasan.webp" width="100%" height="100%">
+                <p>Lokasi ini tidak hanya diminati kerana keindahannya namun juga disebabkan oleh latar suasananya yang turut menghiasi babak dalam filem tempatan yang seterusnya menarik minat pengunjung untuk menyaksikan sendiri keunikan jambatan Seri Wawasan.</p>
+                <p>Destinasi pelancongan ini harus ditanggapi sebagai sebuah lokasi yang berfalsafah jika dinilai secara maknawi bahawa jambatan merupakan sebuah perhubungan yang menyatukan antara dua kawasan daratan.</p>
+                <h3>4.Cruise Tasik Putrajaya</h3>
+                <p>Sebuah lagi lokasi tarikan pelancong di Putrajaya iaitu Cruise Tasik Putrajaya. Sebut sahaja perkataan “Cruise” pastinya akan terbayang sebuah kapal mewah yang sedang membelah samudera membawa penumpang bercuti dengan penuh kemewahan.</p>
+                <p>Kebanggaan pasti terasa apabila turut bersama dalam pelayaran tersebut sebagai percutian idaman semua. Namun “cruise” yang terdapat di tasik Putrajaya ini pasti menawarkan pengalaman yang berbeza kepada pengunjung.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2023/03/Cruise-Tasik-Putrajaya.webp" alt="Cruise-Tasik-Putrajaya.webp" width="100%" height="100%">
+                <p>Pengunjung yang belum pernah menaik perahu tradisional Melayu boleh datang ke lokasi ini yang menawarkan pemandangan indah semasa menaiki perahu tersebut.</p>
+                <p>Cruise Tasik Putrajaya akan membawa anda menikmati pemandangan menarik daripada sudut pandang tasik iaitu masjid Putrajaya, Istana Darul Ehsan Palace, Jambatan Wawasan, Monumen Millennium Monument, Istana Kehakiman dan Jambatan Putera.</p>
+                <h3>5.Monumen Millennium</h3>
+                <p>Monumen Millennium adalah monumen kebangsaan kedua yang dibina di Putrajaya selepas Plaza Mercu Tanda. Berketinggian 68 meter, monumen berbentuk seperti peluru berpandu ini berdiri di dalam taman berkeluasan 25 hektar di Presint 2.</p>
+                <p>Sepertimana di kebanyakan lokasi di sekitar Putrajaya, monumen ini juga merupakan salah satu lokasi yang menarik untuk berfotografi kerana anda dapat menyaksikan kemegahan jambatan Putrajaya serta melihat dengan jelas percikan warna-warni bunga api pada sambutan tertentu.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2023/03/Monumen-Millennium-Putrajaya.webp" alt="Monumen-Millennium-Putrajaya.webp" width="100%" height="100%">
+                <p>Di samping itu, anda turut boleh singgah ke Lake Garden Cafe yang terletak di sebelah untuk menghilangkan dahaga dan lapar sambil melihat kecantikan awan di saat matahari mula terbenam.</p>
+                <p>Bila tiba waktu malam pula, cahaya yang terang dapat dilihat dipancarkan pada 360 darjah untuk memberi panduan arah kepada kapal layar.</p>
+                <h3>6.Dataran Pahlawan Negara</h3>
+                <p>Dataran Pahlawan Negara ialah sebuah monumen dan tugu peringatan yang terletak di Presint 1, Putrajaya. Kalau anda nak tahu, dataran ini menggantikan tugu negara untuk sambutan Hari Pahlawan yang disambut pada 31 Julia setiap tahun.</p>
+                <p>Dengan keluasan 12 ekar, dataran ini telah siap dibina pada tahun 2016 lagi. Bila anda ke sini, bolehlah anda memperingati dan belajar tentang sejarah-sejarah para pahlawan yang bertungkus-lumus memperjuangkan negara kita.</p>
+                <img src="https://www.maisinggah.com/wp-content/uploads/2023/03/Dataran-Pahlawan-Negara-Putrajaya.webp" alt="Dataran-Pahlawan-Negara-Putrajaya.webp" width="100%" height="100%">
+                <p>Terdapat plak-plak yang menceritakan sejarah perjuangan dan peperangan yang telah negara kita lalui. Sambil anda berkunjung untuk meluangkan masa bersama keluarga, bolehlah sama-sama mempelajari sejarah agar anak-anak kita sentiasa mengingati betapa susahnya kita mendapatkan kemerdekaan.</p>
+                <p>Dengan itu, mereka pasti ingin mengekalkan keharmonian dan memajukan negara.</p>
+            </div>
+            
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 Tempat Pelancongan di Malaysia. Semua Hak Cipta Terpelihara.</p>
+    </footer>
+
+    <script>
+        function showStateContent() {
+            const selector = document.getElementById('stateSelector');
+            const selectedValue = selector.value;
+
+            // Sembunyikan semua bahagian kandungan negeri
+            const allContent = document.querySelectorAll('.state-content');
+            allContent.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Cari dan paparkan kandungan yang sepadan
+            const targetContent = document.getElementById(selectedValue);
+
+            if (targetContent) {
+                targetContent.classList.add('active');
+            }
+        }
+    </script>
+
+</body>
+</html>
